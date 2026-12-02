@@ -1,0 +1,3949 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>🫁 呼吸器マスター（解剖×生理・国試過去問34問付き）</title>
+  <style>
+    :root {
+      /* テーマカラー：シアン／ティールブルー系 */
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --primary-light: #e0f2fe;
+      --primary-border: #7dd3fc;
+      --accent-cyan: #0ea5e9;
+
+      /* 解剖アクセント：ブルー */
+      --anatomy: #2563eb;
+      --anatomy-dark: #1d4ed8;
+      --anatomy-light: #eff6ff;
+      --anatomy-border: #bfdbfe;
+
+      /* 生理アクセント：アンバー／オレンジ */
+      --physio: #d97706;
+      --physio-dark: #b45309;
+      --physio-light: #fffbeb;
+      --physio-border: #fde68a;
+
+      /* 国試ゴールド */
+      --gold: #d97706;
+      --gold-dark: #92400e;
+      --gold-bg: #fef3c7;
+      --gold-border: #f59e0b;
+
+      /* ステータス */
+      --success: #16a34a;
+      --success-light: #dcfce7;
+      --success-border: #86efac;
+
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --danger-border: #fca5a5;
+
+      --warning: #ea580c;
+      --warning-light: #fff7ed;
+      --warning-border: #fdba74;
+
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --text-sub: #334155;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --border-light: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 14px 14px 16px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ==========================================
+       ヘッダー
+       ========================================== */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      gap: 8px;
+    }
+
+    .header-title-wrap {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    h1 {
+      font-size: 1.16rem;
+      font-weight: 900;
+      margin: 0;
+      color: var(--primary);
+      letter-spacing: -0.02em;
+    }
+
+    .header-sub {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .sound-btn {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 7px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      color: var(--text);
+      flex-shrink: 0;
+      transition: background-color 0.15s;
+    }
+
+    .sound-btn:active {
+      background: #e2e8f0;
+    }
+
+    /* ==========================================
+       画面切替・共通UI
+       ========================================== */
+    .screen {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    .section-card {
+      background: var(--card);
+      border-radius: 14px;
+      padding: 14px;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border-light);
+    }
+
+    .section-title {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin: 0 0 10px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .primary-btn {
+      background: linear-gradient(135deg, var(--accent-cyan), var(--primary-dark));
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.96rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 2px 8px rgba(2, 132, 199, 0.28);
+      transition: transform 0.1s, opacity 0.15s;
+    }
+
+    .primary-btn:active:not(:disabled) {
+      transform: scale(0.98);
+    }
+
+    .primary-btn:disabled {
+      background: #94a3b8;
+      box-shadow: none;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .weak-btn {
+      background: var(--warning-light);
+      color: var(--warning);
+      border: 2px solid var(--warning);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.9rem;
+      font-weight: 800;
+      cursor: pointer;
+      width: 100%;
+      transition: transform 0.1s;
+    }
+
+    .weak-btn:active {
+      transform: scale(0.98);
+    }
+
+    .secondary-btn {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      width: 100%;
+    }
+
+    .secondary-btn:active {
+      background: #f1f5f9;
+    }
+
+    /* 分野バッジ */
+    .cat-badge {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+      white-space: nowrap;
+    }
+
+    .cat-badge.anatomy {
+      background: var(--anatomy-light);
+      color: var(--anatomy-dark);
+      border: 1px solid var(--anatomy-border);
+    }
+
+    .cat-badge.physiology {
+      background: var(--physio-light);
+      color: var(--physio-dark);
+      border: 1px solid var(--physio-border);
+    }
+
+    /* ==========================================
+       1段4等分タブナビゲーション
+       ========================================== */
+    .game-tabs {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 14px;
+    }
+
+    .game-tab-btn {
+      background: transparent;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 2px;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.18s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .game-tab-btn.active {
+      background: var(--card);
+      color: var(--primary);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+
+    .tab-icon {
+      font-size: 1rem;
+      line-height: 1.1;
+    }
+
+    .tab-label {
+      font-size: 0.63rem;
+      font-weight: 800;
+      white-space: nowrap;
+      letter-spacing: -0.02em;
+    }
+
+    .tab-panel {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .tab-panel.active {
+      display: flex;
+    }
+
+    /* サブ切替トグル */
+    .sub-toggle-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px;
+      background: #e2e8f0;
+      padding: 4px;
+      border-radius: 12px;
+    }
+
+    .sub-toggle-btn {
+      background: transparent;
+      border: none;
+      border-radius: 9px;
+      padding: 9px 6px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .sub-toggle-btn.active {
+      background: var(--card);
+      color: var(--primary-dark);
+      box-shadow: 0 1px 4px rgba(15, 23, 42, 0.08);
+    }
+
+    /* コース選択ボタン */
+    .mode-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .select-btn {
+      background: var(--bg);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 11px 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.15s;
+    }
+
+    .select-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .select-btn-left {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .select-btn .sub {
+      font-size: 0.7rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .select-btn.selected .sub {
+      color: var(--primary-dark);
+      opacity: 0.85;
+    }
+
+    .record-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 0.71rem;
+      font-weight: 800;
+      padding: 3px 7px;
+      border-radius: 9px;
+      background: #f1f5f9;
+      color: var(--muted);
+      flex-shrink: 0;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .record-pill.has-record {
+      background: #ffffff;
+      border: 1px solid var(--primary-border);
+      color: var(--text);
+    }
+
+    .mini-rank {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 19px;
+      height: 19px;
+      border-radius: 5px;
+      font-size: 0.72rem;
+      font-weight: 900;
+    }
+
+    .rank-S { background: var(--gold-bg); color: var(--gold); border: 1px solid var(--gold-border); }
+    .rank-A { background: var(--anatomy-light); color: var(--anatomy); border: 1px solid var(--anatomy-border); }
+    .rank-B { background: var(--success-light); color: var(--success); border: 1px solid var(--success-border); }
+
+    .intro-box {
+      background: var(--primary-light);
+      border: 1px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font-size: 0.8rem;
+      color: #0c4a6e;
+      line-height: 1.55;
+    }
+
+    .best-record {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    /* ==========================================
+       共通ステータスバー & アニメーション & トースト
+       ========================================== */
+    .status-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--card);
+      padding: 10px 14px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .combo-badge { color: var(--gold); }
+    .miss-badge { color: var(--danger); }
+
+    .hint-toast {
+      min-height: 60px;
+      background: var(--danger-light);
+      border: 1px solid var(--danger-border);
+      color: #991b1b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 0.79rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      opacity: 0;
+      transition: opacity 0.2s;
+      line-height: 1.45;
+    }
+
+    .hint-toast.show {
+      opacity: 1;
+    }
+
+    .hint-toast.ok-toast {
+      background: var(--success-light);
+      border-color: var(--success-border);
+      color: #166534;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-6px); }
+      40% { transform: translateX(6px); }
+      60% { transform: translateX(-4px); }
+      80% { transform: translateX(4px); }
+    }
+
+    /* ==========================================
+       タブ①：📊 スパイロ＆フロー図解パズル
+       ========================================== */
+    .svg-stage-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 14px;
+      padding: 12px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .svg-box {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 6px;
+      overflow: hidden;
+    }
+
+    .svg-box svg {
+      display: block;
+      width: 100%;
+      height: auto;
+      user-select: none;
+    }
+
+    .spiro-block {
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .spiro-block:hover {
+      opacity: 0.88;
+    }
+
+    .spiro-detail-box {
+      background: #f8fafc;
+      border: 1.5px solid var(--primary-border);
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.81rem;
+      line-height: 1.55;
+    }
+
+    .spiro-detail-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 5px;
+    }
+
+    .spiro-detail-name {
+      font-size: 0.98rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .measure-badge {
+      font-size: 0.7rem;
+      font-weight: 900;
+      padding: 2px 8px;
+      border-radius: 20px;
+    }
+
+    .measure-badge.ok {
+      background: var(--success-light);
+      color: #15803d;
+      border: 1px solid var(--success-border);
+    }
+
+    .measure-badge.ng {
+      background: var(--danger-light);
+      color: #b91c1c;
+      border: 1px solid var(--danger-border);
+    }
+
+    /* スパイロ穴埋め4択 */
+    .spiro-quiz-choices {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .spiro-choice-btn {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 11px;
+      padding: 12px 8px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .spiro-choice-btn:active:not(:disabled) {
+      transform: scale(0.97);
+    }
+
+    .spiro-choice-btn.is-correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #15803d;
+    }
+
+    .spiro-choice-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #b91c1c;
+      animation: shake 0.35s;
+    }
+
+    /* フローボリューム曲線パターン切替 */
+    .fv-pattern-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .fv-btn {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 4px;
+      font-size: 0.74rem;
+      font-weight: 900;
+      color: var(--muted);
+      cursor: pointer;
+      text-align: center;
+      transition: all 0.15s;
+    }
+
+    .fv-btn.active-normal { background: #eff6ff; border-color: #2563eb; color: #1d4ed8; }
+    .fv-btn.active-obstructive { background: #fef2f2; border-color: #dc2626; color: #b91c1c; }
+    .fv-btn.active-restrictive { background: #ecfdf5; border-color: #16a34a; color: #15803d; }
+    .fv-btn.active-mixed { background: #f5f3ff; border-color: #7c3aed; color: #6d28d9; }
+
+    .diag-quad {
+      cursor: pointer;
+      transition: opacity 0.15s;
+    }
+
+    .diag-quad:hover {
+      opacity: 0.88;
+    }
+
+    .diag-tip-box {
+      background: #f0f9ff;
+      border: 1px solid var(--primary-border);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.77rem;
+      color: #0c4a6e;
+      line-height: 1.5;
+      font-weight: 700;
+    }
+
+    .norm-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .norm-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--primary);
+      border-radius: 10px;
+      padding: 10px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .norm-card-title {
+      font-size: 0.82rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .norm-val {
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    /* ==========================================
+       タブ②：⚡ マッチング プレイ画面
+       ========================================== */
+    .board {
+      display: grid;
+      grid-template-columns: 0.95fr 1.3fr;
+      gap: 9px;
+      flex: 1;
+      align-content: start;
+    }
+
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .col-header {
+      font-size: 0.73rem;
+      text-align: center;
+      color: var(--muted);
+      font-weight: 800;
+    }
+
+    .match-card {
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 8px;
+      min-height: 70px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: transform 0.1s, background-color 0.15s, border-color 0.15s, opacity 0.25s;
+      user-select: none;
+      word-break: break-word;
+      line-height: 1.32;
+    }
+
+    .match-card.answer-card {
+      font-size: 0.74rem;
+      font-weight: 700;
+    }
+
+    .match-card.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      transform: scale(1.02);
+    }
+
+    .match-card.correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: var(--success);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .match-card.wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: var(--danger);
+      animation: shake 0.35s;
+    }
+
+    /* ==========================================
+       タブ③：🎯 国試ひっかけ 〇✕仕分け プレイ画面
+       ========================================== */
+    .progress-track {
+      width: 100%;
+      height: 8px;
+      background: #cbd5e1;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--anatomy), var(--primary), var(--physio));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+
+    .question-stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 14px;
+    }
+
+    .prompt-card {
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+      padding: 24px 18px 28px;
+      min-height: 185px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.06);
+      transition: background-color 0.16s, border-color 0.16s, transform 0.16s;
+    }
+
+    .prompt-card.flash-ok {
+      background: var(--success-light);
+      border-color: var(--success);
+      transform: scale(1.02);
+    }
+
+    .prompt-card.flash-ng {
+      background: var(--danger-light);
+      border-color: var(--danger);
+      animation: shake 0.36s;
+    }
+
+    .prompt-text {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: var(--text);
+      line-height: 1.55;
+      margin-top: 10px;
+      word-break: keep-all;
+      overflow-wrap: anywhere;
+    }
+
+    .choice-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .choice-btn {
+      border-radius: 16px;
+      padding: 16px 10px;
+      min-height: 94px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      transition: transform 0.1s;
+      user-select: none;
+      text-align: center;
+    }
+
+    .choice-btn:active {
+      transform: scale(0.96);
+    }
+
+    .choice-btn.btn-true {
+      background: var(--success-light);
+      border: 2.5px solid var(--success);
+      color: #15803d;
+      box-shadow: 0 3px 8px rgba(22, 163, 74, 0.16);
+    }
+
+    .choice-btn.btn-false {
+      background: var(--danger-light);
+      border: 2.5px solid var(--danger);
+      color: #b91c1c;
+      box-shadow: 0 3px 8px rgba(220, 38, 38, 0.16);
+    }
+
+    .choice-main {
+      font-size: 1.06rem;
+      font-weight: 900;
+    }
+
+    .choice-sub {
+      font-size: 0.7rem;
+      font-weight: 800;
+      opacity: 0.85;
+    }
+
+    .key-guide {
+      text-align: center;
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    /* ==========================================
+       タブ④：📖 まとめ図鑑
+       ========================================== */
+    .rules-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .rule-card {
+      background: #f8fafc;
+      border: 1px solid var(--border-light);
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 9px 11px;
+      font-size: 0.78rem;
+      line-height: 1.5;
+    }
+
+    .rule-card strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 0.81rem;
+      margin-bottom: 2px;
+    }
+
+    .airway-flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.73rem;
+      font-weight: 800;
+    }
+
+    .airway-node {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 4px 8px;
+      color: var(--text);
+    }
+
+    .airway-node.upper {
+      background: var(--anatomy-light);
+      border-color: var(--anatomy-border);
+      color: var(--anatomy-dark);
+    }
+
+    .airway-node.no-cart {
+      background: var(--physio-light);
+      border-color: var(--physio-border);
+      color: var(--physio-dark);
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      font-size: 0.85rem;
+      font-family: inherit;
+      background: #f8fafc;
+      color: var(--text);
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--primary);
+      background: #ffffff;
+    }
+
+    .filter-chips {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .filter-chip {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      border-radius: 20px;
+      padding: 5px 11px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .filter-chip.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #ffffff;
+    }
+
+    .cheat-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .cheat-item {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 11px;
+      padding: 10px 11px;
+      font-size: 0.78rem;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .cheat-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cheat-name {
+      font-size: 0.9rem;
+      font-weight: 900;
+      color: var(--text);
+    }
+
+    .group-card {
+      background: var(--primary-light);
+      border: 1.5px dashed var(--primary);
+      border-radius: 12px;
+      padding: 11px 12px;
+      margin-bottom: 8px;
+      font-size: 0.8rem;
+    }
+
+    .group-card:last-child {
+      margin-bottom: 0;
+    }
+
+    .group-q {
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .group-ans {
+      display: none;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid var(--primary-border);
+      color: #0c4a6e;
+      line-height: 1.5;
+    }
+
+    .group-ans.open {
+      display: block;
+    }
+
+    /* ==========================================
+       共通リザルト画面
+       ========================================== */
+    .result-hero {
+      text-align: center;
+      padding: 16px;
+      background: var(--card);
+      border-radius: 14px;
+      border: 1px solid var(--border-light);
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .new-record-badge {
+      display: inline-block;
+      background: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid var(--gold-border);
+      font-size: 0.75rem;
+      font-weight: 800;
+      padding: 3px 11px;
+      border-radius: 20px;
+      margin-bottom: 6px;
+    }
+
+    .rank-badge {
+      display: inline-block;
+      font-size: 2.9rem;
+      font-weight: 900;
+      line-height: 1.05;
+      margin: 4px 0;
+    }
+
+    .rank-badge.S { color: #d97706; }
+    .rank-badge.A { color: #0284c7; }
+    .rank-badge.B { color: #16a34a; }
+
+    .stats-row {
+      display: flex;
+      justify-content: space-around;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px solid #f1f5f9;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    .stats-row strong {
+      display: block;
+      font-size: 1rem;
+      color: var(--text);
+      margin-top: 2px;
+    }
+
+    .topic-box {
+      background: var(--primary-light);
+      border: 2px dashed var(--primary);
+      border-radius: 14px;
+      padding: 13px;
+    }
+
+    .topic-label {
+      font-size: 0.76rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 5px;
+    }
+
+    .topic-target {
+      font-size: 0.96rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.45;
+    }
+
+    .toggle-answer-btn {
+      background: #ffffff;
+      border: 1px solid var(--primary);
+      color: var(--primary-dark);
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      cursor: pointer;
+      margin-top: 4px;
+    }
+
+    .topic-answer {
+      display: none;
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px solid var(--primary-border);
+      font-size: 0.8rem;
+      line-height: 1.55;
+    }
+
+    .topic-answer.open {
+      display: block;
+    }
+
+    .review-item {
+      border-bottom: 1px solid var(--border-light);
+      padding: 9px 0;
+      font-size: 0.79rem;
+      line-height: 1.5;
+    }
+
+    .review-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .review-name {
+      font-weight: 900;
+      font-size: 0.88rem;
+      color: var(--danger);
+      margin-bottom: 2px;
+    }
+
+    .perfect-box {
+      background: var(--success-light);
+      border: 1px solid var(--success-border);
+      color: #166534;
+      border-radius: 12px;
+      padding: 13px;
+      text-align: center;
+      font-size: 0.85rem;
+      font-weight: 800;
+    }
+
+    /* ==========================================
+       【独立モジュール】国家試験過去問モード（.kokushi-*）
+       ========================================== */
+    .kokushi-banner-btn {
+      width: 100%;
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      border: none;
+      border-radius: 14px;
+      padding: 12px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      cursor: pointer;
+      color: #ffffff;
+      font-size: 0.88rem;
+      font-weight: 900;
+      box-shadow: 0 4px 12px rgba(217, 119, 6, 0.28);
+      transition: transform 0.12s;
+      text-align: left;
+    }
+
+    .kokushi-banner-btn:active {
+      transform: scale(0.98);
+    }
+
+    .kokushi-banner-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      width: 100%;
+    }
+
+    .kokushi-banner-left {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .kokushi-banner-sub {
+      font-size: 0.72rem;
+      font-weight: 800;
+      background: rgba(255, 255, 255, 0.24);
+      color: #ffffff;
+      padding: 2px 8px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+    }
+
+    .kokushi-mini-track {
+      width: 100%;
+      height: 6px;
+      background: rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .kokushi-mini-fill {
+      height: 100%;
+      background: #ffffff;
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .kokushi-overlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg);
+      z-index: 1000;
+      display: none;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .kokushi-overlay.open {
+      display: block;
+    }
+
+    .kokushi-inner {
+      max-width: 560px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 14px 14px 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+    }
+
+    .kokushi-view {
+      display: none;
+      flex-direction: column;
+      gap: 13px;
+      flex: 1;
+    }
+
+    .kokushi-view.active {
+      display: flex;
+    }
+
+    .kokushi-hero-card {
+      background: linear-gradient(135deg, #fffbeb 0%, #fef3c7 100%);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .kokushi-hero-title {
+      font-size: 1.04rem;
+      font-weight: 900;
+      color: #92400e;
+      margin: 0;
+    }
+
+    .kokushi-progress-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #92400e;
+    }
+
+    .kokushi-progress-track {
+      width: 100%;
+      height: 11px;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid #fcd34d;
+    }
+
+    .kokushi-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #f59e0b, #d97706);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+
+    .kokushi-course-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border-light);
+      border-radius: 13px;
+      padding: 13px 15px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.15s;
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.05);
+    }
+
+    .kokushi-course-btn:active:not(:disabled) {
+      transform: scale(0.98);
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .kokushi-course-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      background: #f1f5f9;
+      border-color: var(--border-light);
+    }
+
+    .kokushi-course-btn.anatomy-course {
+      border-color: var(--anatomy-border);
+      background: var(--anatomy-light);
+    }
+
+    .kokushi-course-btn.physio-course {
+      border-color: var(--physio-border);
+      background: var(--physio-light);
+    }
+
+    .kokushi-course-btn.primary-course {
+      border-color: #f59e0b;
+      background: #fffbeb;
+    }
+
+    .kokushi-course-btn.weak-course {
+      border-color: #ea580c;
+      background: #fff7ed;
+    }
+
+    .kokushi-course-main {
+      font-size: 0.92rem;
+      font-weight: 900;
+      color: var(--text);
+      display: block;
+    }
+
+    .kokushi-course-btn.weak-course .kokushi-course-main {
+      color: #c2410c;
+    }
+
+    .kokushi-course-sub {
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--muted);
+      display: block;
+      margin-top: 2px;
+    }
+
+    .kokushi-play-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 10px 13px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    .kokushi-meta-group {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      flex-wrap: wrap;
+    }
+
+    .kokushi-meta-badge {
+      background: #fef3c7;
+      color: #92400e;
+      border: 1px solid #fcd34d;
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.74rem;
+      font-weight: 900;
+    }
+
+    .kokushi-type-badge {
+      padding: 3px 8px;
+      border-radius: 8px;
+      font-size: 0.71rem;
+      font-weight: 900;
+    }
+
+    .kokushi-type-badge.single {
+      background: #eff6ff;
+      color: #1d4ed8;
+      border: 1px solid #bfdbfe;
+    }
+
+    .kokushi-type-badge.multi {
+      background: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fca5a5;
+    }
+
+    .kokushi-question-card {
+      background: var(--card);
+      border: 1px solid var(--border-light);
+      border-radius: 15px;
+      padding: 15px;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+    }
+
+    .kokushi-question-text {
+      font-size: 0.98rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .kokushi-choices-list {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .kokushi-choice-btn {
+      width: 100%;
+      background: var(--card);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 13px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s;
+      color: var(--text);
+      font-size: 0.87rem;
+      font-weight: 700;
+      line-height: 1.42;
+    }
+
+    .kokushi-choice-btn:active:not(:disabled) {
+      transform: scale(0.985);
+    }
+
+    .kokushi-choice-btn:disabled {
+      cursor: default;
+    }
+
+    .kokushi-choice-num {
+      width: 27px;
+      height: 27px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--muted);
+      font-size: 0.8rem;
+      font-weight: 900;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+
+    .kokushi-choice-btn.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .kokushi-choice-btn.selected .kokushi-choice-num {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .kokushi-choice-btn.is-correct {
+      border-color: var(--success);
+      background: var(--success-light);
+      color: #166534;
+    }
+
+    .kokushi-choice-btn.is-correct .kokushi-choice-num {
+      background: var(--success);
+      color: #ffffff;
+      border-color: var(--success);
+    }
+
+    .kokushi-choice-btn.is-wrong {
+      border-color: var(--danger);
+      background: var(--danger-light);
+      color: #991b1b;
+    }
+
+    .kokushi-choice-btn.is-wrong .kokushi-choice-num {
+      background: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+    }
+
+    .kokushi-explain-card {
+      background: var(--card);
+      border-radius: 15px;
+      padding: 15px;
+      border: 2px solid var(--border-light);
+      display: none;
+      flex-direction: column;
+      gap: 11px;
+      box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+    }
+
+    .kokushi-explain-card.open {
+      display: flex;
+    }
+
+    .kokushi-explain-card.ok {
+      border-color: var(--success-border);
+      background: #f0fdf4;
+    }
+
+    .kokushi-explain-card.ng {
+      border-color: var(--danger-border);
+      background: #fef2f2;
+    }
+
+    .kokushi-judge-title {
+      font-size: 1.05rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .kokushi-judge-title.ok { color: #15803d; }
+    .kokushi-judge-title.ng { color: #b91c1c; }
+
+    .kokushi-anyof-note {
+      background: var(--gold-bg);
+      border: 1px solid var(--gold-border);
+      color: var(--gold-dark);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .kokushi-point-box {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--text);
+    }
+
+    .kokushi-notes-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 10px 12px;
+      border: 1px solid var(--border-light);
+      font-size: 0.77rem;
+      line-height: 1.48;
+    }
+
+    .kokushi-note-row {
+      display: flex;
+      gap: 6px;
+      align-items: flex-start;
+      padding-bottom: 5px;
+      border-bottom: 1px dashed var(--border-light);
+    }
+
+    .kokushi-note-row:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    .kokushi-note-num {
+      font-weight: 900;
+      color: var(--muted);
+      flex-shrink: 0;
+      min-width: 18px;
+    }
+
+    .kokushi-note-row.ans-row {
+      color: #15803d;
+      font-weight: 800;
+    }
+
+    .kokushi-next-btn {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #ffffff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 0.96rem;
+      font-weight: 900;
+      cursor: pointer;
+      width: 100%;
+      box-shadow: 0 3px 8px rgba(217, 119, 6, 0.28);
+    }
+
+    .kokushi-next-btn:active {
+      transform: scale(0.98);
+    }
+
+    .kokushi-miss-item {
+      border-bottom: 1px solid var(--border-light);
+      padding: 10px 0;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .kokushi-miss-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .kokushi-miss-meta {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: #b45309;
+      margin-bottom: 2px;
+    }
+
+    .kokushi-miss-q {
+      font-weight: 800;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 22px 12px 10px;
+      color: #64748b;
+      font-size: 12px;
+      letter-spacing: 0.03em;
+      margin-top: auto;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- 共通ヘッダー -->
+    <header>
+      <div class="header-title-wrap">
+        <h1>🫁 呼吸器マスター（解剖×生理）</h1>
+        <span class="header-sub">スパイロ・フロー曲線から国試34問まで3分特訓</span>
+      </div>
+      <button id="soundToggle" class="sound-btn" type="button">🔊 音 ON</button>
+    </header>
+
+    <!-- ==========================================
+         1. トップ画面（国試バナー ＋ 1段4等分タブ）
+         ========================================== -->
+    <section id="startScreen" class="screen active">
+      <!-- 【共通モジュール入口】国家試験過去問バナー -->
+      <button id="kokushiEntryBtn" class="kokushi-banner-btn" type="button">
+        <div class="kokushi-banner-top">
+          <span class="kokushi-banner-left">
+            <span>🎓 国家試験過去問に挑戦（全34問：解剖15＋生理19）</span>
+            <span id="kokushiEntryBadge" class="kokushi-banner-sub">クリア済 0 / 34問</span>
+          </span>
+          <span>▶</span>
+        </div>
+        <div class="kokushi-mini-track">
+          <div id="kokushiEntryMiniBar" class="kokushi-mini-fill" style="width: 0%;"></div>
+        </div>
+      </button>
+
+      <!-- 1段4等分タブナビゲーション -->
+      <nav class="game-tabs" aria-label="学習モード切替">
+        <button id="tabVisualBtn" class="game-tab-btn active" type="button">
+          <span class="tab-icon">📊</span>
+          <span class="tab-label">スパイロ＆フロー</span>
+        </button>
+        <button id="tabMatchBtn" class="game-tab-btn" type="button">
+          <span class="tab-icon">⚡</span>
+          <span class="tab-label">マッチング</span>
+        </button>
+        <button id="tabTrickBtn" class="game-tab-btn" type="button">
+          <span class="tab-icon">🎯</span>
+          <span class="tab-label">ひっかけ</span>
+        </button>
+        <button id="tabSummaryBtn" class="game-tab-btn" type="button">
+          <span class="tab-icon">📖</span>
+          <span class="tab-label">まとめ図鑑</span>
+        </button>
+      </nav>
+
+      <!-- タブ①：📊 スパイロ＆フロー図解パズル -->
+      <div id="panelVisual" class="tab-panel active">
+        <div class="sub-toggle-row">
+          <button id="subSpiroBtn" class="sub-toggle-btn active" type="button">📈 スパイログラム</button>
+          <button id="subFlowBtn" class="sub-toggle-btn" type="button">🌊 フロー曲線＋機能的診断</button>
+        </div>
+
+        <!-- 1) スパイログラムパネル -->
+        <div id="spiroView" class="svg-stage-card">
+          <div class="sub-toggle-row" style="background:#f1f5f9;">
+            <button id="spiroAtlasModeBtn" class="sub-toggle-btn active" type="button">📖 タップ図鑑モード</button>
+            <button id="spiroQuizModeBtn" class="sub-toggle-btn" type="button">🧩 穴埋めクイズ（8問）</button>
+          </div>
+
+          <div class="svg-box">
+            <svg id="spiroSvg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="スパイログラム肺気量分画図鑑"></svg>
+          </div>
+
+          <div id="spiroDetailBox" class="spiro-detail-box"></div>
+          <div id="spiroBestText" class="best-record"></div>
+        </div>
+
+        <!-- 2) フローボリューム曲線＋機能的診断パネル -->
+        <div id="flowView" class="svg-stage-card" style="display:none;">
+          <div class="fv-pattern-grid">
+            <button id="fvBtnNormal" class="fv-btn active-normal" type="button" data-fv="normal">正常</button>
+            <button id="fvBtnObs" class="fv-btn" type="button" data-fv="obstructive">閉塞性</button>
+            <button id="fvBtnRes" class="fv-btn" type="button" data-fv="restrictive">拘束性</button>
+            <button id="fvBtnMix" class="fv-btn" type="button" data-fv="mixed">混合性</button>
+          </div>
+
+          <div class="svg-box">
+            <svg id="flowSvg" viewBox="0 0 340 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="フローボリューム曲線シミュレーター"></svg>
+          </div>
+
+          <div id="flowDetailBox" class="spiro-detail-box"></div>
+
+          <!-- スパイログラムによる機能的診断（4象限インタラクティブSVG） -->
+          <div style="font-size:0.83rem; font-weight:900; color:var(--text); margin-top:2px;">
+            ● スパイログラムによる機能的診断（タップで切替連動）
+          </div>
+          <div class="svg-box">
+            <svg id="diagSvg" viewBox="0 0 340 230" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="スパイログラムによる機能的診断の4象限図"></svg>
+          </div>
+          <div class="diag-tip-box">
+            💡 <strong>4分類のコツ：</strong>縦軸の<strong>「1秒率 70%」</strong>（水平線）と横軸の<strong>「%肺活量 80%」</strong>（垂直線）の2本線で区切ります。上のボタンでも図の4領域タップでも連動して切り替わります！
+          </div>
+        </div>
+      </div>
+
+      <!-- タブ②：⚡ マッチング -->
+      <div id="panelMatch" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">コースを選ぶ（全28ペア）</p>
+          <div id="matchCourseList" class="mode-list"></div>
+        </div>
+
+        <button id="startMatchBtn" class="primary-btn" type="button">マッチングをスタート！</button>
+        <button id="weakMatchBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 弱点だけ復習（<span id="weakMatchCount">0</span>ペア）
+        </button>
+        <div id="matchBestText" class="best-record"></div>
+      </div>
+
+      <!-- タブ③：🎯 ひっかけ（全16問〇✕仕分け） -->
+      <div id="panelTrick" class="tab-panel">
+        <div class="section-card">
+          <p class="section-title">🎯 解剖×生理ミックス 国試ひっかけ（全16問）</p>
+          <div class="intro-box">
+            <strong>「細気管支は軟骨なし」「気管支の左右差」「スパイロメトリー測定不可の2つ」「胸腔内圧は常に陰圧」「CO₂拡散能はO₂の約20倍」</strong>など、国試鉄板の16問を⭕／❌で仕分けます！
+          </div>
+        </div>
+
+        <button id="startTrickBtn" class="primary-btn" type="button">国試ひっかけ16問に挑戦！</button>
+        <button id="weakTrickBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 間違えたひっかけだけ復習（<span id="weakTrickCount">0</span>問）
+        </button>
+        <div id="trickBestText" class="best-record"></div>
+      </div>
+
+      <!-- タブ④：📖 まとめ図鑑 -->
+      <div id="panelSummary" class="tab-panel">
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">① 国試の超頻出「5大鉄則」</p>
+          <div class="rules-stack">
+            <div class="rule-card">
+              <strong>① 気管支の左右差と軟骨</strong>
+              右肺3葉(区域10)・左肺2葉(区域8〜9)。<strong>右主気管支は太く短く分岐角が小さい(約25°)</strong>ため誤嚥異物が入りやすい。<strong>細気管支は軟骨を欠く</strong>。
+            </div>
+            <div class="rule-card">
+              <strong>② 肺気量公式 ＆ スパイロ測定不可の2つ</strong>
+              <strong>肺活量＝全肺気量−残気量</strong>／<strong>機能的残気量(FRC)＝予備呼気量＋残気量</strong>。<strong>残気量(RV)・FRC（およびTLC）</strong>はスパイロメトリーで直接測定不可！
+            </div>
+            <div class="rule-card">
+              <strong>③ 換気障害4分類の基準値</strong>
+              <strong>閉塞性：1秒率 70%未満</strong>（下に凸のフロー曲線・COPD/喘息）／<strong>拘束性：%肺活量 80%未満</strong>（相似形縮小・間質性肺炎）。
+            </div>
+            <div class="rule-card">
+              <strong>④ 呼吸調節 ＆ Bohr効果</strong>
+              呼吸中枢は<strong>延髄</strong>。Hering-Breuer反射は迷走神経で吸気抑制。<strong>PaCO₂上昇・pH低下</strong>で酸素解離曲線は<strong>右方移動</strong>（O₂解離促進）。
+            </div>
+            <div class="rule-card">
+              <strong>⑤ 呼吸商（RQ）＆ 加齢変化</strong>
+              <strong>RQ＝CO₂産生量÷O₂消費量</strong>（糖質<strong>1.0</strong>・蛋白質<strong>0.8</strong>・脂質<strong>0.7</strong>）。加齢で<strong>残気量は増加</strong>し、<strong>肺活量・予備呼気量は減少</strong>する。
+            </div>
+          </div>
+        </div>
+
+        <!-- 呼吸機能の基準値まとめカード -->
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">② 呼吸機能の基準値まとめ（肺活量・1回換気量）</p>
+          <div class="norm-grid">
+            <div class="norm-card">
+              <div class="norm-card-title">📏 肺活量（VC）</div>
+              <div>成人男性：<span class="norm-val">3,000〜4,000 mL</span></div>
+              <div>成人女性：<span class="norm-val">2,000〜3,000 mL</span></div>
+            </div>
+            <div class="norm-card">
+              <div class="norm-card-title">🌬️ 1回換気量（TV）</div>
+              <div>成人：<span class="norm-val">約 500 mL</span></div>
+              <div style="font-size:0.71rem; color:var(--muted); margin-top:2px;">
+                （死腔量 約150 mL ＋ 肺胞換気量 約350 mL）
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 1秒量・1秒率・%肺活量の解説カード -->
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">③ 1秒量・1秒率・%肺活量の解説</p>
+          <div class="rules-stack">
+            <div class="rule-card">
+              <strong>1秒量（FEV₁）</strong>
+              最大吸気位から一気に最大努力で呼出した際、<strong>最初の1秒間に吐き出される空気の量</strong>。
+            </div>
+            <div class="rule-card" style="border-left-color: var(--danger);">
+              <strong>1秒率（FEV₁% / Gaensler法）</strong>
+              努力肺活量（FVC）に対する1秒量の割合（<strong>1秒量 ÷ 努力肺活量 × 100</strong>）。正常は<strong>70%以上</strong>。<br>
+              <strong>70%未満</strong>で<strong>「閉塞性換気障害」</strong>（気道が狭く吐き出しにくい：COPD・気管支喘息など）。
+            </div>
+            <div class="rule-card" style="border-left-color: var(--success);">
+              <strong>%肺活量（%VC）</strong>
+              年齢・性別・身長から求めた予測肺活量に対する実測値の割合（<strong>実測肺活量 ÷ 予測肺活量 × 100</strong>）。正常は<strong>80%以上</strong>。<br>
+              <strong>80%未満</strong>で<strong>「拘束性換気障害」</strong>（肺が膨らみにくい：間質性肺炎・肺線維症・胸郭変形など）。
+            </div>
+          </div>
+        </div>
+
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">④ 気道分岐ルート表（上気道 → 肺胞）</p>
+          <div class="airway-flow">
+            <span class="airway-node upper">鼻腔</span><span>→</span>
+            <span class="airway-node upper">咽頭（上気道）</span><span>→</span>
+            <span class="airway-node">喉頭</span><span>→</span>
+            <span class="airway-node">気管(C6〜T4)</span><span>→</span>
+            <span class="airway-node">主気管支</span><span>→</span>
+            <span class="airway-node">葉気管支</span><span>→</span>
+            <span class="airway-node">区域気管支</span><span>→</span>
+            <span class="airway-node no-cart">細気管支(軟骨なし)</span><span>→</span>
+            <span class="airway-node no-cart">終末細気管支</span><span>→</span>
+            <span class="airway-node no-cart">呼吸細気管支</span><span>→</span>
+            <span class="airway-node no-cart">肺胞管</span><span>→</span>
+            <span class="airway-node no-cart">肺胞(ガス交換)</span>
+          </div>
+        </div>
+
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">
+            <span>⑤ 解剖×生理 全28項目チートシート</span>
+            <span id="summaryCountText" style="color:var(--primary);">28項目</span>
+          </p>
+          <input id="summarySearch" class="search-input" type="search" placeholder="キーワード検索（例：残気量、軟骨、呼吸商、Bohr…）">
+          <div id="summaryFilters" class="filter-chips"></div>
+          <div id="cheatList" class="cheat-list"></div>
+        </div>
+
+        <div class="section-card" style="padding: 13px;">
+          <p class="section-title">⑥ 授業内グループ学習お題（2問）</p>
+          <div id="summaryGroupTopics"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         2. プレイ画面（タブ①：🧩 スパイロ穴埋めクイズ）
+         ========================================== -->
+    <section id="spiroQuizScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="spiroTimer">0.0</span>秒</span>
+        <span>問題 <span id="spiroQuizProgress">1 / 8</span></span>
+        <span class="miss-badge">ミス <span id="spiroQuizMiss">0</span>回</span>
+      </div>
+
+      <div class="svg-stage-card">
+        <div style="font-size:0.86rem; font-weight:900; color:var(--primary-dark); text-align:center;">
+          「？」で隠れている肺気量分画はどれ？
+        </div>
+        <div class="svg-box">
+          <svg id="spiroQuizSvg" viewBox="0 0 360 240" xmlns="http://www.w3.org/2000/svg"></svg>
+        </div>
+        <div id="spiroQuizChoices" class="spiro-quiz-choices"></div>
+      </div>
+
+      <div id="spiroQuizToast" class="hint-toast"></div>
+      <button id="quitSpiroQuizBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         3. プレイ画面（タブ②：⚡ マッチング）
+         ========================================== -->
+    <section id="matchPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="matchTimer">0.0</span>秒</span>
+        <span>残り <span id="matchRemaining">0</span>ペア</span>
+        <span class="combo-badge">🔥 <span id="matchCombo">0</span>連続</span>
+      </div>
+
+      <div class="board">
+        <div class="column">
+          <div class="col-header">項目・用語</div>
+          <div id="matchLeftCol" class="column"></div>
+        </div>
+        <div class="column">
+          <div class="col-header">特徴・公式・働き</div>
+          <div id="matchRightCol" class="column"></div>
+        </div>
+      </div>
+
+      <div id="matchHintToast" class="hint-toast"></div>
+      <button id="quitMatchBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         4. プレイ画面（タブ③：🎯 ひっかけ 〇✕仕分け）
+         ========================================== -->
+    <section id="trickPlayScreen" class="screen">
+      <div class="status-bar">
+        <span>⏱ <span id="trickTimer">0.0</span>秒</span>
+        <span>問題 <span id="trickProgress">1 / 16</span></span>
+        <span class="miss-badge">ミス <span id="trickMiss">0</span>回</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="trickProgressBar" class="progress-fill" style="width: 0%;"></div>
+      </div>
+
+      <div class="question-stage">
+        <div id="trickPromptCard" class="prompt-card">
+          <span id="trickCatBadge" class="cat-badge anatomy">🦴 解剖学</span>
+          <div id="trickPromptText" class="prompt-text">問題文</div>
+        </div>
+
+        <div class="choice-row">
+          <button id="btnTrickTrue" class="choice-btn btn-true" type="button">
+            <span class="choice-main">⭕ 正しい</span>
+            <span class="choice-sub">← キー</span>
+          </button>
+          <button id="btnTrickFalse" class="choice-btn btn-false" type="button">
+            <span class="choice-main">❌ 誤り</span>
+            <span class="choice-sub">→ キー</span>
+          </button>
+        </div>
+        <div class="key-guide">PCはキーボードの「←（⭕正しい）」「→（❌誤り）」キーでも操作できます</div>
+      </div>
+
+      <div id="trickHintToast" class="hint-toast"></div>
+      <button id="quitTrickBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- ==========================================
+         5. 共通リザルト画面（基礎学習用）
+         ========================================== -->
+    <section id="resultScreen" class="screen">
+      <div class="result-hero">
+        <div id="newRecordBadge" class="new-record-badge" style="display:none;">🎉 ベストタイム更新！</div>
+        <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">クリアランク</div>
+        <div id="rankBadge" class="rank-badge S">S</div>
+        <div id="resultSub" style="font-size:0.84rem; font-weight:800;"></div>
+        <div class="stats-row">
+          <div>クリアタイム<strong id="finalTime">0.0秒</strong></div>
+          <div>ミス回数<strong id="finalMiss">0回</strong></div>
+          <div><span id="finalThirdLabel">最大連続</span><strong id="finalThirdValue">0回</strong></div>
+        </div>
+      </div>
+
+      <div class="topic-box">
+        <div class="topic-label">👥 グループ学習「ひとこと解説お題」</div>
+        <div id="topicTarget" class="topic-target"></div>
+        <button id="toggleTopicAnswer" class="toggle-answer-btn" type="button">解答・ヒントを見る</button>
+        <div id="topicAnswer" class="topic-answer"></div>
+      </div>
+
+      <div class="section-card">
+        <p id="reviewSectionTitle" class="section-title">今回ミスした項目</p>
+        <div id="reviewList"></div>
+      </div>
+
+      <button id="retryBtn" class="primary-btn" type="button">もう一度チャレンジ</button>
+      <button id="backHomeBtn" class="secondary-btn" type="button">タイトルに戻る</button>
+    </section>
+
+    <!-- フッター -->
+    <footer>&copy;Created by Shunsuke Usui</footer>
+  </div>
+
+  <!-- ==========================================
+       6. 【独立モジュール】国家試験過去問モード（全画面オーバーレイ）
+       ========================================== -->
+  <div id="kokushiOverlay" class="kokushi-overlay" role="dialog" aria-modal="true" aria-label="国家試験過去問モード">
+    <div class="kokushi-inner">
+      <!-- 6-1. 過去問スタートビュー -->
+      <div id="kokushiStartView" class="kokushi-view active">
+        <button id="kokushiCloseBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+
+        <div class="kokushi-hero-card">
+          <h2 class="kokushi-hero-title">🎓 国家試験過去問に挑戦（呼吸器・全34問）</h2>
+          <div class="kokushi-progress-row">
+            <span id="kokushiStartProgressText">クリア済 0 / 34問</span>
+            <span id="kokushiStartProgressPct">0%</span>
+          </div>
+          <div class="kokushi-progress-track">
+            <div id="kokushiStartProgressBar" class="kokushi-progress-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <div class="section-card" style="display:flex; flex-direction:column; gap:8px;">
+          <p class="section-title" style="margin-bottom:2px;">分野・コースを選ぶ</p>
+
+          <button id="kokushiBtnAnatomy" class="kokushi-course-btn anatomy-course" type="button">
+            <div>
+              <span class="kokushi-course-main">🦴 解剖学だけ（15問）</span>
+              <span class="kokushi-course-sub">気管支の左右差・肺区域・胸膜・縦隔・軟骨</span>
+            </div>
+            <span>▶</span>
+          </button>
+
+          <button id="kokushiBtnPhysio" class="kokushi-course-btn physio-course" type="button">
+            <div>
+              <span class="kokushi-course-main">⚡ 生理学だけ（19問）</span>
+              <span class="kokushi-course-sub">肺気量分画・スパイロ・Bohr効果・呼吸商・呼吸調節</span>
+            </div>
+            <span>▶</span>
+          </button>
+
+          <button id="kokushiBtnRand5" class="kokushi-course-btn primary-course" type="button">
+            <div>
+              <span class="kokushi-course-main">🎲 ランダム5問</span>
+              <span class="kokushi-course-sub">スキマ時間のスピード確認（約3分）</span>
+            </div>
+            <span>▶</span>
+          </button>
+
+          <button id="kokushiBtnRand10" class="kokushi-course-btn" type="button">
+            <div>
+              <span class="kokushi-course-main">🎲 ランダム10問</span>
+              <span class="kokushi-course-sub">解剖×生理ミックスで実力チェック</span>
+            </div>
+            <span>▶</span>
+          </button>
+
+          <button id="kokushiBtnAll" class="kokushi-course-btn" type="button">
+            <div>
+              <span class="kokushi-course-main">🏆 全34問チャレンジ</span>
+              <span class="kokushi-course-sub">呼吸器の解剖・生理過去問を完全制覇</span>
+            </div>
+            <span>▶</span>
+          </button>
+
+          <button id="kokushiBtnWeak" class="kokushi-course-btn weak-course" type="button" disabled>
+            <div>
+              <span class="kokushi-course-main">🔥 間違えた問題だけ復習（<span id="kokushiWeakCount">0</span>問）</span>
+              <span class="kokushi-course-sub">正解すると自動で弱点リストから解除されます</span>
+            </div>
+            <span>▶</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 6-2. 過去問出題ビュー -->
+      <div id="kokushiPlayView" class="kokushi-view">
+        <div class="kokushi-play-header">
+          <div class="kokushi-meta-group">
+            <span id="kokushiMetaBadge" class="kokushi-meta-badge">第58回 午後 問56</span>
+            <span id="kokushiCatBadge" class="cat-badge anatomy">🦴 解剖学</span>
+            <span id="kokushiTypeBadge" class="kokushi-type-badge single">1つ選べ</span>
+          </div>
+          <span id="kokushiPlayProgress" style="color:var(--muted); font-variant-numeric:tabular-nums;">1 / 5</span>
+        </div>
+
+        <div class="kokushi-question-card">
+          <p id="kokushiQuestionText" class="kokushi-question-text"></p>
+        </div>
+
+        <div id="kokushiChoicesList" class="kokushi-choices-list"></div>
+
+        <div id="kokushiExplainCard" class="kokushi-explain-card">
+          <div id="kokushiJudgeTitle" class="kokushi-judge-title"></div>
+          <div id="kokushiAnyOfNote" class="kokushi-anyof-note" style="display:none;"></div>
+          <div id="kokushiPointBox" class="kokushi-point-box"></div>
+          <div id="kokushiNotesList" class="kokushi-notes-list"></div>
+          <button id="kokushiNextBtn" class="kokushi-next-btn" type="button">次の問題へ ▶</button>
+        </div>
+
+        <button id="kokushiQuitBtn" class="secondary-btn" type="button">過去問トップに戻る</button>
+      </div>
+
+      <!-- 6-3. 過去問リザルトビュー -->
+      <div id="kokushiResultView" class="kokushi-view">
+        <div class="result-hero">
+          <div style="font-size:0.8rem; font-weight:700; color:var(--muted);">国試過去問 チャレンジ結果</div>
+          <div id="kokushiRankBadge" class="rank-badge S">S</div>
+          <div id="kokushiResultSub" style="font-size:0.84rem; font-weight:800;"></div>
+          <div class="stats-row">
+            <div>正答数<strong id="kokushiFinalScore">0 / 5問</strong></div>
+            <div>正答率<strong id="kokushiFinalRate">0%</strong></div>
+            <div>累計クリア<strong id="kokushiFinalCleared">0 / 34問</strong></div>
+          </div>
+        </div>
+
+        <div class="section-card">
+          <p id="kokushiMissTitle" class="section-title">今回間違えた問題</p>
+          <div id="kokushiMissList"></div>
+        </div>
+
+        <button id="kokushiResultWeakBtn" class="weak-btn" type="button" style="display:none;">
+          🔥 今回の間違いを復習（<span id="kokushiResultWeakCount">0</span>問）
+        </button>
+        <button id="kokushiToTopBtn" class="kokushi-next-btn" type="button">過去問トップへ</button>
+        <button id="kokushiResultBackBtn" class="secondary-btn" type="button">← 基礎学習に戻る</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * =========================================================================
+     * 1. マスターデータ（スパイロ8ブロック・フロー4パターン・マッチング28ペア・ひっかけ16問）
+     * =========================================================================
+     */
+
+    // スパイログラム 8分画・容量データ
+    const SPIRO_BLOCKS = [
+      {
+        id: "IRV", name: "予備吸気量 (IRV)", short: "予備吸気量",
+        x: 158, y: 18, w: 58, h: 52, fill: "#dbeafe", stroke: "#2563eb", textCol: "#1e40af",
+        formula: "最大吸気量 − 1回換気量",
+        norm: "約 2,000〜3,000 mL",
+        measurable: true,
+        desc: "安静吸気位からさらに最大限に吸い込める空気の量。"
+      },
+      {
+        id: "TV", name: "1回換気量 (TV)", short: "1回換気量",
+        x: 158, y: 70, w: 58, h: 42, fill: "#e0f2fe", stroke: "#0284c7", textCol: "#075985",
+        formula: "安静時に1回で出入りする量",
+        norm: "約 500 mL（うち死腔約150mL）",
+        measurable: true,
+        desc: "安静呼吸で1回に吸い込む（または吐き出す）空気の量。肺胞換気量＝TV−死腔換気量。"
+      },
+      {
+        id: "ERV", name: "予備呼気量 (ERV)", short: "予備呼気量",
+        x: 158, y: 112, w: 58, h: 46, fill: "#fef3c7", stroke: "#d97706", textCol: "#92400e",
+        formula: "機能的残気量 − 残気量",
+        norm: "約 1,000〜1,200 mL",
+        measurable: true,
+        desc: "安静呼気位（基準位）からさらに最大限に吐き出せる空気の量。加齢で減少する。"
+      },
+      {
+        id: "RV", name: "残気量 (RV)", short: "残気量",
+        x: 158, y: 158, w: 100, h: 56, fill: "#fee2e2", stroke: "#dc2626", textCol: "#991b1b",
+        formula: "全肺気量 − 肺活量",
+        norm: "約 1,200〜1,500 mL",
+        measurable: false,
+        desc: "最大呼気位でも肺内に残存する空気量。スパイロメトリーでは直接測定不可（ガス希釈法等を用いる）。加齢で増加する。"
+      },
+      {
+        id: "VC", name: "肺活量 (VC)", short: "肺活量",
+        x: 216, y: 18, w: 42, h: 140, fill: "#dcfce7", stroke: "#16a34a", textCol: "#166534",
+        formula: "予備吸気量 ＋ 1回換気量 ＋ 予備呼気量（＝ 全肺気量 − 残気量）",
+        norm: "成人男性 3,000〜4,000 mL / 成人女性 2,000〜3,000 mL",
+        measurable: true,
+        desc: "最大吸気位からゆっくりと最大呼気位まで呼出した量。%肺活量80%未満で拘束性換気障害。"
+      },
+      {
+        id: "IC", name: "最大吸気量 (IC)", short: "最大吸気量",
+        x: 258, y: 18, w: 46, h: 94, fill: "#f0f9ff", stroke: "#0ea5e9", textCol: "#0369a1",
+        formula: "1回換気量 ＋ 予備吸気量",
+        norm: "約 2,500〜3,500 mL",
+        measurable: true,
+        desc: "安静呼気位（基準位）から最大限に吸い込める空気の量。"
+      },
+      {
+        id: "FRC", name: "機能的残気量 (FRC)", short: "機能的残気量",
+        x: 258, y: 112, w: 46, h: 102, fill: "#ffedd5", stroke: "#ea580c", textCol: "#9a3412",
+        formula: "予備呼気量 ＋ 残気量（＝ 全肺気量 − 最大吸気量）",
+        norm: "約 2,200〜2,700 mL",
+        measurable: false,
+        desc: "安静呼気位に肺内に残存する空気量。残気量を含むためスパイロメトリーでは直接測定不可！"
+      },
+      {
+        id: "TLC", name: "全肺気量 (TLC)", short: "全肺気量",
+        x: 304, y: 18, w: 46, h: 196, fill: "#f5f3ff", stroke: "#7c3aed", textCol: "#5b21b6",
+        formula: "肺活量 ＋ 残気量（＝ 最大吸気量 ＋ 機能的残気量）",
+        norm: "約 5,000〜6,000 mL",
+        measurable: false,
+        desc: "最大吸気位に肺内に含まれる全空気量。残気量を含むためスパイロメトリーでは直接測定不可。"
+      }
+    ];
+
+    // フローボリューム曲線 4パターン
+    const FLOW_PATTERNS = {
+      normal: {
+        title: "正常パターン",
+        color: "#2563eb",
+        criteria: "%肺活量 80%以上 かつ 1秒率 70%以上",
+        feature: "努力呼気開始直後に鋭いピークフロー（PEF）を描き、その後はほぼ直線的に下降する。",
+        diseases: "健常者（異常なし）",
+        expPath: "M 42 150 Q 52 38, 86 38 C 130 38, 220 98, 296 150",
+        inspPath: "M 42 150 Q 150 200, 296 150"
+      },
+      obstructive: {
+        title: "閉塞性換気障害",
+        color: "#dc2626",
+        criteria: "1秒率（FEV1%） 70%未満（%肺活量は80%以上）",
+        feature: "気道狭窄により呼気後半の流速が著しく低下し、呼気曲線が「下に凸（陥凹）」を描く。ピークフロー（PEF）も低下。",
+        diseases: "COPD（肺気腫・慢性気管支炎）、気管支喘息",
+        expPath: "M 42 150 Q 52 84, 74 84 C 105 128, 185 144, 290 150",
+        inspPath: "M 42 150 Q 148 188, 290 150"
+      },
+      restrictive: {
+        title: "拘束性換気障害",
+        color: "#16a34a",
+        criteria: "%肺活量（%VC） 80%未満（1秒率は70%以上）",
+        feature: "肺の膨らみが制限されて肺活量（横幅）が狭くなり、正常波形をそのまま小さくしたような「相似形の縮小」を示す。",
+        diseases: "間質性肺炎、肺線維症、胸郭変形、神経筋疾患",
+        expPath: "M 42 150 Q 52 72, 76 72 C 110 72, 165 112, 206 150",
+        inspPath: "M 42 150 Q 124 185, 206 150"
+      },
+      mixed: {
+        title: "混合性換気障害",
+        color: "#7c3aed",
+        criteria: "%肺活量 80%未満 かつ 1秒率 70%未満",
+        feature: "閉塞性と拘束性の両方を併せ持ち、横幅（肺活量）が狭く、かつ呼気曲線が下に凸でピークフローも大きく低下する。",
+        diseases: "重症COPD、気管支拡張症＋肺線維症など",
+        expPath: "M 42 150 Q 50 105, 68 105 C 96 135, 148 145, 198 150",
+        inspPath: "M 42 150 Q 120 176, 198 150"
+      }
+    };
+
+    // タブ②：解剖＆生理マッチング（解剖14ペア＋生理14ペア＝全28ペア）
+    const MATCH_ITEMS = [
+      // 🦴 解剖コース（14ペア）
+      { id:"ra01", cat:"anatomy", left:"肺葉の数（左右）", right:"右肺 3葉 ／ 左肺 2葉", hint:"心臓が左寄りにあるため左肺は2葉、右肺は上・中・下の3葉。" },
+      { id:"ra02", cat:"anatomy", left:"区域気管支の本数", right:"右肺 10本 ／ 左肺 8〜9本", hint:"肺区域に対応して右肺は10本、左肺は8〜9本に分かれる。" },
+      { id:"ra03", cat:"anatomy", left:"主気管支の左右差", right:"右：太く短く約25°（異物が入りやすい）／ 左：細く長く約45〜50°", hint: "右主気管支は垂直に近いため、誤嚥した異物が入りやすい！" },
+      { id:"ra04", cat:"anatomy", left:"気管分岐部", right:"第4〜5胸椎・食道第2狭窄部・分岐角約70°", hint:"T4〜5の高さで左右に分かれ、食道の第2狭窄部にあたる。" },
+      { id:"ra05", cat:"anatomy", left:"気管の開始と位置", right:"第6頸椎（C6）下縁・食道の前面（腹側）", hint:"喉頭の下端（C6）から始まり、食道の前面（腹側）を下行する。" },
+      { id:"ra06", cat:"anatomy", left:"細気管支の組織特徴", right:"軟骨を欠く（平滑筋が発達）", hint:"気管〜区域気管支には軟骨があるが、細気管支は軟骨を欠く！" },
+      { id:"ra07", cat:"anatomy", left:"肺の栄養血管", right:"気管支動脈（体循環）", hint:"肺組織そのものを栄養するのは胸大動脈から出る気管支動脈。" },
+      { id:"ra08", cat:"anatomy", left:"肺の機能血管", right:"肺動脈・肺静脈（肺循環）", hint:"ガス交換を担う機能血管が肺動脈・肺静脈。" },
+      { id:"ra09", cat:"anatomy", left:"左肺内側面に接する構造", right:"大動脈弓・胸大動脈・食道", hint:"左肺の内側面には大動脈弓溝や食道が接する。" },
+      { id:"ra10", cat:"anatomy", left:"右肺内側面に接する構造", right:"上大静脈・奇静脈", hint:"右肺の内側面には上大静脈や奇静脈が接する。" },
+      { id:"ra11", cat:"anatomy", left:"胸膜の構造", right:"臓側胸膜と壁側胸膜は肺門で連続", hint:"両胸膜の間の閉じた空間が胸膜腔で、少量の漿液を含む。" },
+      { id:"ra12", cat:"anatomy", left:"輪状軟骨の組織", right:"硝子軟骨（喉頭蓋軟骨は弾性軟骨）", hint:"輪状軟骨・甲状軟骨は硝子軟骨！弾性軟骨は喉頭蓋軟骨。" },
+      { id:"ra13", cat:"anatomy", left:"上気道と下気道", right:"上気道：鼻腔〜咽頭 ／ 下気道：気管・気管支・肺胞", hint:"気管支は下気道に含まれる（咽頭鼻部は耳管で中耳と交通）。" },
+      { id:"ra14", cat:"anatomy", left:"横隔膜の左右の高さ", right:"右側が肝臓のため左側より高い", hint:"右横隔膜の直下に大きな肝臓があるため右側が高い。" },
+
+      // ⚡ 生理コース（14ペア）
+      { id:"rp01", cat:"physiology", left:"肺胞換気量の公式", right:"1回換気量 − 死腔換気量", hint:"実際にガス交換に預かる量。解剖学的死腔（約150mL）を引く。" },
+      { id:"rp02", cat:"physiology", left:"肺活量（VC）の公式", right:"全肺気量 − 残気量", hint:"予備吸気量＋1回換気量＋予備呼気量＝全肺気量−残気量。" },
+      { id:"rp03", cat:"physiology", left:"機能的残気量（FRC）", right:"予備呼気量 ＋ 残気量", hint:"安静呼気位に肺内に残る量（全肺気量−最大吸気量）。" },
+      { id:"rp04", cat:"physiology", left:"最大吸気量（IC）", right:"1回換気量 ＋ 予備吸気量", hint:"安静呼気位から最大限に吸い込める量。" },
+      { id:"rp05", cat:"physiology", left:"スパイロメトリー測定不可", right:"残気量（RV）・機能的残気量（FRC）", hint:"残気量を含む分画（RV・FRC・TLC）はスパイロで直接測れない！" },
+      { id:"rp06", cat:"physiology", left:"1秒率の公式と閉塞性基準", right:"1秒量 ÷ 努力性肺活量（70%未満で閉塞性）", hint:"COPDや気管支喘息では1秒率が70%未満に低下する。" },
+      { id:"rp07", cat:"physiology", left:"拘束性換気障害の基準", right:"%肺活量 80%未満", hint:"間質性肺炎や肺線維症などで%肺活量が80%未満となる。" },
+      { id:"rp08", cat:"physiology", left:"呼吸中枢の位置", right:"延髄（吸息中枢・呼息中枢）", hint:"呼吸中枢は視床下部ではなく延髄（および橋）にある。" },
+      { id:"rp09", cat:"physiology", left:"Hering-Breuer反射", right:"肺伸展受容器 → 迷走神経 → 吸気抑制", hint:"肺が膨らみすぎると迷走神経を介して吸気を抑制する反射。" },
+      { id:"rp10", cat:"physiology", left:"Bohr効果（右方移動）", right:"PaCO₂上昇・pH低下 → O₂が解離しやすい", hint:"代謝が活発な組織（CO₂↑・pH↓・体温↑）で酸素を渡しやすくなる。" },
+      { id:"rp11", cat:"physiology", left:"呼吸商（RQ＝CO₂÷O₂）", right:"糖質 1.0 ／ 蛋白質 0.8 ／ 脂質 0.7", hint:"蛋白質(0.8)＞脂質(0.7)。長時間運動では脂質利用が増え低下する。" },
+      { id:"rp12", cat:"physiology", left:"肺拡散能に影響する因子", right:"ヘモグロビン量・肺胞表面積", hint:"貧血や肺気腫（肺胞表面積減少）で肺拡散能は低下する。" },
+      { id:"rp13", cat:"physiology", left:"呼気時の気道内圧と胸腔内圧", right:"気道内圧は陽圧 ／ 胸腔内圧は常に陰圧", hint:"胸腔内圧は吸気時も呼気時も常に陰圧（約−5cmH₂O）！" },
+      { id:"rp14", cat:"physiology", left:"加齢による肺機能変化", right:"残気量増加 ／ 肺活量・予備呼気量減少", hint:"肺の弾性収縮力低下により残気量が増え、肺活量・予備呼気量は減る。" }
+    ];
+
+    // タブ③：国試ひっかけ〇✕仕分け（全16問）
+    const TRICK_QUESTIONS = [
+      { id:"rt01", cat:"anatomy",    text:"細気管支には軟骨がある。", answer:false, hint:"細気管支は軟骨を欠き、平滑筋が発達している。" },
+      { id:"rt02", cat:"anatomy",    text:"右主気管支は左主気管支より太く短く、分岐角が小さい。", answer:true,  hint:"右約25°・約3cm、左約45〜50°・約5cm。そのため異物は右に入りやすい。" },
+      { id:"rt03", cat:"anatomy",    text:"肺の栄養血管は肺動脈である。", answer:false, hint:"肺の栄養血管は気管支動脈。肺動脈はガス交換を行う機能血管！" },
+      { id:"rt04", cat:"anatomy",    text:"臓側胸膜と壁側胸膜は肺門で連続している。", answer:true,  hint:"両胸膜は肺門で折り返して連続し、間に胸膜腔をつくる。" },
+      { id:"rt05", cat:"anatomy",    text:"気管は食道の背側にある。", answer:false, hint:"気管は食道の前面（腹側）を下行する。" },
+      { id:"rt06", cat:"anatomy",    text:"輪状軟骨は弾性軟骨である。", answer:false, hint:"輪状軟骨は硝子軟骨！弾性軟骨は喉頭蓋軟骨。" },
+      { id:"rt07", cat:"anatomy",    text:"左肺の内側面には大動脈弓と食道が接する。", answer:true,  hint:"左肺内側面＝大動脈弓・食道／右肺内側面＝上大静脈・奇静脈。" },
+      { id:"rt08", cat:"physiology", text:"スパイロメトリーで機能的残気量を直接測定できる。", answer:false, hint:"残気量と機能的残気量（FRC）はスパイロメトリーでは測定不可！" },
+      { id:"rt09", cat:"physiology", text:"呼気時の胸腔内圧は陽圧である。", answer:false, hint:"胸腔内圧は吸気時も呼気時も常に陰圧！陽圧になるのは気道内圧。" },
+      { id:"rt10", cat:"physiology", text:"安静呼吸において外肋間筋は吸気筋として作用する。", answer:true,  hint:"安静吸気は横隔膜と外肋間筋の収縮で起こる。" },
+      { id:"rt11", cat:"physiology", text:"血液のpHが低下すると酸素解離曲線は右方へ移動する。", answer:true,  hint:"Bohr効果！CO₂上昇・pH低下でヘモグロビンからO₂が解離しやすくなる。" },
+      { id:"rt12", cat:"physiology", text:"肺胞におけるCO₂の拡散能はO₂より約20倍高い。", answer:true,  hint:"CO₂は水への溶解度が高いため、O₂の約20倍拡散しやすい。" },
+      { id:"rt13", cat:"physiology", text:"加齢に伴い残気量は増加し、肺活量は減少する。", answer:true,  hint:"肺の弾性低下により残気量が増加し、肺活量・予備呼気量は減少する。" },
+      { id:"rt14", cat:"physiology", text:"代謝性アシドーシスでは代償のため換気が増加する。", answer:true,  hint:"CO₂を排出して酸塩基平衡を保とうと換気が増加する。" },
+      { id:"rt15", cat:"physiology", text:"咳反射では吸気と呼気相の間に声門が閉鎖する。", answer:true,  hint:"声門を閉じて肺内圧を高めたあと急開放して爆発的に呼出する。" },
+      { id:"rt16", cat:"physiology", text:"吸気時に右心房への静脈還流は増加する。", answer:true,  hint:"吸気時は胸腔内圧がより強い陰圧になり、静脈血が吸い込まれる。" }
+    ];
+
+    // グループ学習お題（2問）
+    const GROUP_TOPICS = [
+      {
+        title: "スパイロメトリーで「直接測れない肺気量分画」はどれか、また加齢で肺活量と残気量がどう変化するか1分で説明しよう！",
+        answer: "最大呼気後も肺に残る<strong>残気量（RV）</strong>と、それを含む<strong>機能的残気量（FRC）・全肺気量（TLC）</strong>はスパイロメトリーで直接測れません。また加齢で肺の弾性収縮力が低下すると、<strong>残気量は増加</strong>し、<strong>肺活量と予備呼気量は減少</strong>します。"
+      },
+      {
+        title: "「閉塞性換気障害」と「拘束性換気障害」の診断基準・フローボリューム曲線の形・代表疾患を1分で説明しよう！",
+        answer: "<strong>閉塞性</strong>は<strong>1秒率70%未満</strong>で、呼気後半が<strong>下に凸</strong>に陥凹します（COPD・喘息）。<strong>拘束性</strong>は<strong>%肺活量80%未満</strong>で、正常波形がそのまま<strong>相似形に縮小</strong>します（間質性肺炎・肺線維症）。"
+      }
+    ];
+
+    /**
+     * =========================================================================
+     * 2. ストレージ・Web Audio API・ユーティリティ
+     * =========================================================================
+     */
+    const STORAGE_KEY = "ot_respiratory_master_v1";
+    const RANK_WEIGHT = { S: 3, A: 2, B: 1 };
+
+    let soundOn = true;
+    let audioCtx = null;
+
+    function playSound(type) {
+      if (!soundOn) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === "suspended") {
+          audioCtx.resume();
+        }
+        const now = audioCtx.currentTime;
+        const tone = (freq, dur, wave, vol, delay = 0) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = wave;
+          osc.frequency.setValueAtTime(freq, now + delay);
+          gain.gain.setValueAtTime(vol, now + delay);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + delay + dur);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now + delay);
+          osc.stop(now + delay + dur);
+        };
+
+        if (type === "tap") {
+          tone(540, 0.05, "sine", 0.06);
+        } else if (type === "ok") {
+          tone(660, 0.09, "sine", 0.12, 0);
+          tone(990, 0.14, "sine", 0.12, 0.06);
+        } else if (type === "ng") {
+          tone(210, 0.15, "sawtooth", 0.1, 0);
+          tone(160, 0.2, "sawtooth", 0.1, 0.09);
+        } else if (type === "clear") {
+          tone(523.25, 0.11, "sine", 0.12, 0);
+          tone(659.25, 0.11, "sine", 0.12, 0.09);
+          tone(783.99, 0.11, "sine", 0.12, 0.18);
+          tone(1046.5, 0.34, "sine", 0.14, 0.27);
+        }
+      } catch (e) {}
+    }
+
+    function loadStorage() {
+      try {
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+        return {
+          records: (raw.records && typeof raw.records === "object") ? raw.records : {},
+          weakMatchIds: Array.isArray(raw.weakMatchIds) ? raw.weakMatchIds : [],
+          weakTrickIds: Array.isArray(raw.weakTrickIds) ? raw.weakTrickIds : []
+        };
+      } catch (e) {
+        return { records: {}, weakMatchIds: [], weakTrickIds: [] };
+      }
+    }
+
+    function saveStorage(data) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          records: data.records,
+          weakMatchIds: [...new Set(data.weakMatchIds)],
+          weakTrickIds: [...new Set(data.weakTrickIds)]
+        }));
+      } catch (e) {}
+    }
+
+    function saveCourseRecord(key, sec, rank) {
+      const st = loadStorage();
+      const prev = st.records[key];
+      let isNewBest = false;
+      if (!prev) {
+        st.records[key] = { bestTime: sec, bestRank: rank };
+        isNewBest = true;
+      } else {
+        if (sec < prev.bestTime) {
+          prev.bestTime = sec;
+          isNewBest = true;
+        }
+        if ((RANK_WEIGHT[rank] || 0) > (RANK_WEIGHT[prev.bestRank] || 0)) {
+          prev.bestRank = rank;
+        }
+      }
+      saveStorage(st);
+      return isNewBest;
+    }
+
+    function addWeak(field, id) {
+      const st = loadStorage();
+      if (!st[field].includes(id)) {
+        st[field].push(id);
+        saveStorage(st);
+      }
+    }
+
+    function removeWeak(field, id) {
+      const st = loadStorage();
+      st[field] = st[field].filter(x => x !== id);
+      saveStorage(st);
+    }
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function calcRank(misses) {
+      if (misses === 0) return "S";
+      if (misses <= 2) return "A";
+      return "B";
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    /**
+     * =========================================================================
+     * 3. 状態管理
+     * =========================================================================
+     */
+    const MATCH_COURSES = [
+      { id: "anatomy", label: "🦴 解剖コース（14ペア）", sub: "肺葉・区域気管支・左右差・軟骨・栄養/機能血管・胸膜" },
+      { id: "physio",  label: "⚡ 生理コース（14ペア）", sub: "肺気量公式・スパイロ・換気障害・Bohr効果・呼吸商・加齢" },
+      { id: "mix",     label: "🔀 解剖×生理ミックス（ランダム10問）", sub: "全28ペアから毎回ランダムに出題" }
+    ];
+
+    let activeTab = "visual";
+    let visualSubTab = "spiro"; // "spiro" | "flow"
+    let selectedSpiroId = "FRC";
+    let selectedFlowPattern = "normal";
+    let selectedMatchCourse = "anatomy";
+    let summaryFilter = "all";
+    let lastSession = null;
+
+    let timerInterval = null;
+    let startTime = 0;
+    let elapsedSec = 0;
+
+    let spiroQuizState = {
+      questions: [],
+      index: 0,
+      missCount: 0,
+      missedList: [],
+      isLocked: false,
+      hintTimer: null
+    };
+
+    let matchState = {
+      courseId: "anatomy",
+      isWeakMode: false,
+      playedList: [],
+      batches: [],
+      batchIndex: 0,
+      currentBatch: [],
+      selectedLeft: null,
+      selectedRight: null,
+      matchedInBatch: 0,
+      clearedTotal: 0,
+      missCount: 0,
+      combo: 0,
+      maxCombo: 0,
+      missedSet: new Set(),
+      hintTimer: null
+    };
+
+    let trickState = {
+      isWeakMode: false,
+      questions: [],
+      index: 0,
+      missCount: 0,
+      combo: 0,
+      maxCombo: 0,
+      missedList: [],
+      isLocked: false,
+      hintTimer: null
+    };
+
+    function showScreen(id) {
+      document.querySelectorAll(".screen").forEach(s => s.classList.remove("active"));
+      document.getElementById(id).classList.add("active");
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    function startTimer(displayId) {
+      stopTimer();
+      startTime = performance.now();
+      elapsedSec = 0;
+      document.getElementById(displayId).textContent = "0.0";
+      timerInterval = setInterval(() => {
+        elapsedSec = (performance.now() - startTime) / 1000;
+        document.getElementById(displayId).textContent = elapsedSec.toFixed(1);
+      }, 100);
+    }
+
+    /**
+     * =========================================================================
+     * 4. タブ①：スパイログラム SVG ＆ フローボリューム曲線 SVG
+     * =========================================================================
+     */
+    function buildSpiroSvgMarkup(highlightId, hiddenId) {
+      const blocksSvg = SPIRO_BLOCKS.map(b => {
+        const isHid = b.id === hiddenId;
+        const isSel = b.id === highlightId;
+        const fill = isHid ? "#fef08a" : b.fill;
+        const stroke = isHid ? "#d97706" : (isSel ? "#0f172a" : b.stroke);
+        const sw = isHid || isSel ? "2.4" : "1.2";
+
+        const cx = b.x + b.w / 2;
+        const cy = b.y + b.h / 2;
+
+        let labelSvg = "";
+        if (isHid) {
+          labelSvg = `<text x="${cx}" y="${cy + 6}" text-anchor="middle" font-size="16" font-weight="900" fill="#b45309">？</text>`;
+        } else if (b.w <= 48) {
+          // 縦書き風に2〜3行で収める
+          const chars = b.short.split("");
+          const startY = cy - ((chars.length - 1) * 10) / 2 + 3;
+          labelSvg = chars.map((ch, idx) =>
+            `<text x="${cx}" y="${startY + idx * 10.5}" text-anchor="middle" font-size="9.5" font-weight="900" fill="${b.textCol}">${ch}</text>`
+          ).join("");
+        } else {
+          labelSvg = `<text x="${cx}" y="${cy + 3.5}" text-anchor="middle" font-size="10" font-weight="900" fill="${b.textCol}">${b.short}</text>`;
+        }
+
+        return `
+          <g class="spiro-block" data-id="${b.id}">
+            <rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" fill="${fill}" stroke="${stroke}" stroke-width="${sw}" />
+            ${labelSvg}
+          </g>
+        `;
+      }).join("");
+
+      return `
+        <!-- 水平ガイド線 -->
+        <line x1="12" y1="18" x2="350" y2="18" stroke="#64748b" stroke-width="1.2" />
+        <line x1="12" y1="70" x2="158" y2="70" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="12" y1="112" x2="158" y2="112" stroke="#475569" stroke-width="1.2" />
+        <line x1="12" y1="158" x2="158" y2="158" stroke="#94a3b8" stroke-width="1" stroke-dasharray="3,3" />
+        <line x1="12" y1="214" x2="350" y2="214" stroke="#64748b" stroke-width="1.2" />
+
+        <!-- 左側ラベル -->
+        <text x="14" y="13" font-size="8.5" font-weight="800" fill="#334155">最大吸気位</text>
+        <text x="14" y="108" font-size="8" font-weight="800" fill="#475569">基準位</text>
+        <text x="14" y="153" font-size="8.5" font-weight="800" fill="#334155">最大呼気位</text>
+        <text x="58" y="45" font-size="8" font-weight="800" fill="#db2777">↑ 吸う</text>
+        <text x="88" y="142" font-size="8" font-weight="800" fill="#db2777">↓ 吐く</text>
+
+        <!-- 左側：スパイログラム波形 -->
+        <path
+          d="M 16 92
+             Q 24 70, 32 92
+             Q 40 112, 48 92
+             Q 56 70, 64 92
+             Q 70 112, 75 92
+             C 82 54, 86 18, 92 18
+             C 98 18, 104 158, 112 158
+             C 118 158, 122 92, 128 92
+             Q 135 70, 142 92
+             Q 148 112, 154 92"
+          fill="none"
+          stroke="#db2777"
+          stroke-width="2.6"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+
+        <!-- 右側：肺気量分画ブロック -->
+        ${blocksSvg}
+
+        <!-- 下部注記 -->
+        <text x="254" y="230" text-anchor="middle" font-size="8.5" font-weight="800" fill="#64748b">
+          ※ 各ブロックをタップすると詳細・公式を表示
+        </text>
+      `;
+    }
+
+    function renderSpiroAtlas() {
+      const svg = document.getElementById("spiroSvg");
+      svg.innerHTML = buildSpiroSvgMarkup(selectedSpiroId, null);
+
+      svg.querySelectorAll(".spiro-block").forEach(el => {
+        el.onclick = () => {
+          playSound("tap");
+          selectedSpiroId = el.dataset.id;
+          renderSpiroAtlas();
+        };
+      });
+
+      const b = SPIRO_BLOCKS.find(x => x.id === selectedSpiroId) || SPIRO_BLOCKS[0];
+      document.getElementById("spiroDetailBox").innerHTML = `
+        <div class="spiro-detail-head">
+          <span class="spiro-detail-name">${escapeHtml(b.name)}</span>
+          <span class="measure-badge ${b.measurable ? "ok" : "ng"}">
+            スパイロ測定：${b.measurable ? "⭕ 可能" : "❌ 不可"}
+          </span>
+        </div>
+        <div><strong>計算式：</strong>${escapeHtml(b.formula)}</div>
+        <div><strong>基準値目安：</strong>${escapeHtml(b.norm)}</div>
+        <div style="margin-top:4px; color:var(--primary-dark); font-weight:700;">💡 ${escapeHtml(b.desc)}</div>
+      `;
+    }
+
+    function renderFlowVolume() {
+      const pat = FLOW_PATTERNS[selectedFlowPattern];
+      const norm = FLOW_PATTERNS.normal;
+
+      document.querySelectorAll(".fv-btn").forEach(btn => {
+        const key = btn.dataset.fv;
+        btn.className = "fv-btn" + (key === selectedFlowPattern ? ` active-${key}` : "");
+      });
+
+      const svg = document.getElementById("flowSvg");
+      svg.innerHTML = `
+        <!-- 軸 -->
+        <line x1="42" y1="22" x2="42" y2="202" stroke="#334155" stroke-width="1.6" />
+        <line x1="34" y1="150" x2="316" y2="150" stroke="#334155" stroke-width="1.6" />
+
+        <!-- ラベル -->
+        <text x="16" y="18" font-size="8.5" font-weight="800" fill="#475569">ピークフロー(PEF)</text>
+        <text x="86" y="31" text-anchor="middle" font-size="9" font-weight="900" fill="#dc2626">呼気（上向き）</text>
+        <text x="135" y="198" text-anchor="middle" font-size="9" font-weight="900" fill="#0284c7">吸気（下向き）</text>
+        <text x="26" y="153" text-anchor="middle" font-size="9" font-weight="800" fill="#475569">0</text>
+
+        <!-- 正常波形（比較用の薄い破線：正常以外のとき表示） -->
+        ${selectedFlowPattern !== "normal" ? `
+          <path d="${norm.expPath}" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,4" />
+          <path d="${norm.inspPath}" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,4" />
+          <text x="256" y="96" font-size="8" font-weight="800" fill="#64748b">正常(破線)</text>
+        ` : ""}
+
+        <!-- 選択中パターンの波形 -->
+        <path d="${pat.expPath}" fill="none" stroke="${pat.color}" stroke-width="3" stroke-linecap="round" />
+        <path d="${pat.inspPath}" fill="none" stroke="${pat.color}" stroke-width="2.2" stroke-linecap="round" opacity="0.85" />
+
+        <!-- 中央：安静1回換気量ループ -->
+        <ellipse cx="176" cy="150" rx="14" ry="12" fill="none" stroke="#db2777" stroke-width="1.8" />
+
+        <!-- 下部：肺活量ガイド矢印 -->
+        <line x1="42" y1="212" x2="162" y2="212" stroke="#0284c7" stroke-width="1.3" />
+        <text x="102" y="223" text-anchor="middle" font-size="8" font-weight="800" fill="#0369a1">予備吸気量</text>
+
+        <line x1="162" y1="212" x2="190" y2="212" stroke="#db2777" stroke-width="1.5" />
+        <text x="176" y="223" text-anchor="middle" font-size="7.5" font-weight="800" fill="#be185d">1回換気</text>
+
+        <line x1="190" y1="212" x2="296" y2="212" stroke="#d97706" stroke-width="1.3" />
+        <text x="243" y="223" text-anchor="middle" font-size="8" font-weight="800" fill="#b45309">予備呼気量</text>
+
+        <line x1="42" y1="234" x2="296" y2="234" stroke="#16a34a" stroke-width="1.5" />
+        <text x="169" y="243" text-anchor="middle" font-size="8.5" font-weight="900" fill="#15803d">◀────── 肺活量 (VC) ──────▶</text>
+      `;
+
+      document.getElementById("flowDetailBox").innerHTML = `
+        <div class="spiro-detail-head">
+          <span class="spiro-detail-name" style="color:${pat.color};">${escapeHtml(pat.title)}</span>
+        </div>
+        <div><strong>診断基準：</strong>${escapeHtml(pat.criteria)}</div>
+        <div><strong>波形の特徴：</strong>${escapeHtml(pat.feature)}</div>
+        <div style="margin-top:4px; color:var(--muted);"><strong>代表疾患：</strong>${escapeHtml(pat.diseases)}</div>
+      `;
+
+      renderDiagMatrix();
+    }
+
+    /** スパイログラムによる機能的診断（4象限インタラクティブSVG） */
+    function renderDiagMatrix() {
+      const svg = document.getElementById("diagSvg");
+      if (!svg) return;
+
+      // 座標設定：横軸 x=66(0%)〜306(120%), 80%は x=226 / 縦軸 y=184(0%)〜24(120%), 70%は y=91
+      const quads = [
+        { key: "restrictive", label1: "拘束性", label2: "障害", x: 66,  y: 24, w: 160, h: 67, baseFill: "#f8fafc", activeFill: "#dcfce7", activeStroke: "#16a34a", activeText: "#15803d" },
+        { key: "normal",      label1: "正常",   label2: "",     x: 226, y: 24, w: 80,  h: 67, baseFill: "#ffffff", activeFill: "#dbeafe", activeStroke: "#2563eb", activeText: "#1d4ed8" },
+        { key: "mixed",       label1: "混合性", label2: "障害", x: 66,  y: 91, w: 160, h: 93, baseFill: "#cbd5e1", activeFill: "#ede9fe", activeStroke: "#7c3aed", activeText: "#6d28d9" },
+        { key: "obstructive", label1: "閉塞性", label2: "障害", x: 226, y: 91, w: 80,  h: 93, baseFill: "#e2e8f0", activeFill: "#fee2e2", activeStroke: "#dc2626", activeText: "#b91c1c" }
+      ];
+
+      const quadsSvg = quads.map(q => {
+        const isSel = q.key === selectedFlowPattern;
+        const fill = isSel ? q.activeFill : q.baseFill;
+        const textCol = isSel ? q.activeText : "#334155";
+        const cx = q.x + q.w / 2;
+        const cy = q.y + q.h / 2;
+
+        return `
+          <g class="diag-quad" data-fv="${q.key}">
+            <rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="${fill}" stroke="${isSel ? q.activeStroke : "#94a3b8"}" stroke-width="${isSel ? 2.6 : 1}" />
+            ${q.label2
+              ? `<text x="${cx}" y="${cy - 3}" text-anchor="middle" font-size="11.5" font-weight="900" fill="${textCol}">${q.label1}</text>
+                 <text x="${cx}" y="${cy + 12}" text-anchor="middle" font-size="11.5" font-weight="900" fill="${textCol}">${q.label2}</text>`
+              : `<text x="${cx}" y="${cy + 4}" text-anchor="middle" font-size="12" font-weight="900" fill="${textCol}">${q.label1}</text>`
+            }
+          </g>
+        `;
+      }).join("");
+
+      svg.innerHTML = `
+        <!-- 4象限領域 -->
+        ${quadsSvg}
+
+        <!-- 境界線（70%水平線・80%垂直線） -->
+        <line x1="66" y1="91" x2="306" y2="91" stroke="#334155" stroke-width="1.8" />
+        <line x1="226" y1="24" x2="226" y2="184" stroke="#334155" stroke-width="1.8" />
+
+        <!-- 軸線 -->
+        <line x1="66" y1="18" x2="66" y2="184" stroke="#0f172a" stroke-width="1.8" />
+        <line x1="66" y1="184" x2="312" y2="184" stroke="#0f172a" stroke-width="1.8" />
+
+        <!-- 縦軸目盛り（1秒率：0・50・70・100%） -->
+        <text x="60" y="20" text-anchor="end" font-size="8.5" font-weight="800" fill="#475569">(%)</text>
+        <text x="60" y="54" text-anchor="end" font-size="9" font-weight="800" fill="#334155">100</text>
+        <text x="60" y="94" text-anchor="end" font-size="9.5" font-weight="900" fill="#dc2626">70</text>
+        <text x="60" y="121" text-anchor="end" font-size="9" font-weight="800" fill="#334155">50</text>
+        <text x="60" y="187" text-anchor="end" font-size="9" font-weight="800" fill="#334155">0</text>
+
+        <!-- 縦軸タイトル -->
+        <text x="16" y="104" text-anchor="middle" font-size="8.5" font-weight="900" fill="#334155" transform="rotate(-90 16 104)">1秒率（1秒量／努力肺活量）</text>
+
+        <!-- 横軸目盛り（%肺活量：0・50・80・100%） -->
+        <text x="66" y="198" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">0</text>
+        <text x="166" y="198" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">50</text>
+        <text x="226" y="198" text-anchor="middle" font-size="9.5" font-weight="900" fill="#16a34a">80</text>
+        <text x="266" y="198" text-anchor="middle" font-size="9" font-weight="800" fill="#334155">100(%)</text>
+        <text x="186" y="216" text-anchor="middle" font-size="9.5" font-weight="900" fill="#334155">%肺活量</text>
+      `;
+
+      svg.querySelectorAll(".diag-quad").forEach(el => {
+        el.onclick = () => {
+          playSound("tap");
+          selectedFlowPattern = el.dataset.fv;
+          renderFlowVolume();
+        };
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 5. スパイロ穴埋めクイズ（全8問・4択）
+     * =========================================================================
+     */
+    function startSpiroQuiz() {
+      playSound("tap");
+      lastSession = { tab: "spiroQuiz" };
+
+      if (spiroQuizState.hintTimer) clearTimeout(spiroQuizState.hintTimer);
+      spiroQuizState = {
+        questions: shuffle(SPIRO_BLOCKS),
+        index: 0,
+        missCount: 0,
+        missedList: [],
+        isLocked: false,
+        hintTimer: null
+      };
+
+      document.getElementById("spiroQuizMiss").textContent = "0";
+      document.getElementById("spiroQuizToast").classList.remove("show", "ok-toast");
+      showScreen("spiroQuizScreen");
+      renderSpiroQuizQuestion();
+      startTimer("spiroTimer");
+    }
+
+    function renderSpiroQuizQuestion() {
+      const q = spiroQuizState.questions[spiroQuizState.index];
+      document.getElementById("spiroQuizProgress").textContent =
+        `${spiroQuizState.index + 1} / ${spiroQuizState.questions.length}`;
+      document.getElementById("spiroQuizSvg").innerHTML = buildSpiroSvgMarkup(null, q.id);
+
+      const distractors = shuffle(SPIRO_BLOCKS.filter(b => b.id !== q.id)).slice(0, 3);
+      const options = shuffle([q, ...distractors]);
+
+      const wrap = document.getElementById("spiroQuizChoices");
+      wrap.innerHTML = "";
+      options.forEach(opt => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "spiro-choice-btn";
+        btn.textContent = opt.name;
+        btn.onclick = () => onTapSpiroChoice(opt, btn);
+        wrap.appendChild(btn);
+      });
+    }
+
+    function onTapSpiroChoice(opt, btn) {
+      if (spiroQuizState.isLocked) return;
+      const target = spiroQuizState.questions[spiroQuizState.index];
+
+      if (opt.id === target.id) {
+        spiroQuizState.isLocked = true;
+        playSound("ok");
+        btn.classList.add("is-correct");
+        showToast("spiroQuizToast", `⭕ 正解！ ${target.name} ＝ ${target.formula}`, spiroQuizState, true);
+
+        setTimeout(() => {
+          spiroQuizState.index++;
+          if (spiroQuizState.index >= spiroQuizState.questions.length) {
+            finishSpiroQuiz();
+          } else {
+            spiroQuizState.isLocked = false;
+            renderSpiroQuizQuestion();
+          }
+        }, 620);
+      } else {
+        playSound("ng");
+        spiroQuizState.missCount++;
+        document.getElementById("spiroQuizMiss").textContent = String(spiroQuizState.missCount);
+        if (!spiroQuizState.missedList.some(x => x.id === target.id)) {
+          spiroQuizState.missedList.push(target);
+        }
+        btn.classList.add("is-wrong");
+        btn.disabled = true;
+        showToast("spiroQuizToast", `❌ それは違います！ヒント：${target.formula}`, spiroQuizState, false);
+      }
+    }
+
+    function finishSpiroQuiz() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+
+      const rank = calcRank(spiroQuizState.missCount);
+      const isNewRecord = saveCourseRecord("spiro_quiz_8", elapsedSec, rank);
+
+      renderCommonResult({
+        rank,
+        timeSec: elapsedSec,
+        misses: spiroQuizState.missCount,
+        isNewRecord,
+        thirdLabel: "クイズ",
+        thirdValue: "スパイロ8問",
+        reviewTitle: spiroQuizState.missedList.length > 0 ? "今回ミスした肺気量分画" : "今回の結果",
+        reviewHtml: spiroQuizState.missedList.length > 0
+          ? spiroQuizState.missedList.map(b => `
+              <div class="review-item">
+                <div class="review-name">${escapeHtml(b.name)}</div>
+                <div><strong>計算式：</strong>${escapeHtml(b.formula)}</div>
+                <div style="color:var(--muted);">💡 ${escapeHtml(b.desc)}</div>
+              </div>
+            `).join("")
+          : `<div class="perfect-box">🎉 全8問パーフェクト！スパイログラムのブロック配置と公式が完璧です！</div>`
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 6. トップ画面 & まとめ図鑑描画
+     * =========================================================================
+     */
+    function renderCourseButtons(containerId, courses, selectedId, recPrefix, onSelect) {
+      const st = loadStorage();
+      const el = document.getElementById(containerId);
+      el.innerHTML = "";
+      courses.forEach(c => {
+        const rec = st.records[`${recPrefix}_${c.id}`];
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "select-btn" + (selectedId === c.id ? " selected" : "");
+        btn.innerHTML = `
+          <div class="select-btn-left">
+            <span>${escapeHtml(c.label)}</span>
+            <span class="sub">${escapeHtml(c.sub)}</span>
+          </div>
+          <span class="record-pill ${rec ? "has-record" : ""}">
+            ${rec ? `<span class="mini-rank rank-${rec.bestRank}">${rec.bestRank}</span><span>${rec.bestTime.toFixed(1)}秒</span>` : "未挑戦"}
+          </span>
+        `;
+        btn.onclick = () => {
+          playSound("tap");
+          onSelect(c.id);
+          renderStartScreen();
+        };
+        el.appendChild(btn);
+      });
+    }
+
+    function renderStartScreen() {
+      if (typeof KokushiModule !== "undefined") {
+        KokushiModule.updateEntryBadge();
+      }
+
+      document.getElementById("tabVisualBtn").classList.toggle("active", activeTab === "visual");
+      document.getElementById("tabMatchBtn").classList.toggle("active", activeTab === "match");
+      document.getElementById("tabTrickBtn").classList.toggle("active", activeTab === "trick");
+      document.getElementById("tabSummaryBtn").classList.toggle("active", activeTab === "summary");
+
+      document.getElementById("panelVisual").classList.toggle("active", activeTab === "visual");
+      document.getElementById("panelMatch").classList.toggle("active", activeTab === "match");
+      document.getElementById("panelTrick").classList.toggle("active", activeTab === "trick");
+      document.getElementById("panelSummary").classList.toggle("active", activeTab === "summary");
+
+      const st = loadStorage();
+
+      // タブ①：スパイロ＆フロー
+      document.getElementById("subSpiroBtn").classList.toggle("active", visualSubTab === "spiro");
+      document.getElementById("subFlowBtn").classList.toggle("active", visualSubTab === "flow");
+      document.getElementById("spiroView").style.display = visualSubTab === "spiro" ? "flex" : "none";
+      document.getElementById("flowView").style.display = visualSubTab === "flow" ? "flex" : "none";
+
+      const spRec = st.records["spiro_quiz_8"];
+      document.getElementById("spiroBestText").textContent = spRec
+        ? `スパイロ穴埋めクイズ最高記録：ランク ${spRec.bestRank} ／ ${spRec.bestTime.toFixed(1)}秒`
+        : "穴埋めクイズはまだ未挑戦です";
+
+      if (activeTab === "visual") {
+        if (visualSubTab === "spiro") renderSpiroAtlas();
+        else renderFlowVolume();
+      }
+
+      // タブ②：マッチング
+      renderCourseButtons("matchCourseList", MATCH_COURSES, selectedMatchCourse, "match", (id) => {
+        selectedMatchCourse = id;
+      });
+      const validMatchIds = new Set(MATCH_ITEMS.map(x => x.id));
+      const weakMatchIds = st.weakMatchIds.filter(id => validMatchIds.has(id));
+      const weakMatchBtn = document.getElementById("weakMatchBtn");
+      if (weakMatchIds.length > 0) {
+        weakMatchBtn.style.display = "block";
+        document.getElementById("weakMatchCount").textContent = String(weakMatchIds.length);
+      } else {
+        weakMatchBtn.style.display = "none";
+      }
+      const mRec = st.records[`match_${selectedMatchCourse}`];
+      document.getElementById("matchBestText").textContent = mRec
+        ? `選択中コース最高記録：ランク ${mRec.bestRank} ／ ${mRec.bestTime.toFixed(1)}秒`
+        : "まだクリア記録がありません";
+
+      // タブ③：ひっかけ
+      const validTrickIds = new Set(TRICK_QUESTIONS.map(x => x.id));
+      const weakTrickIds = st.weakTrickIds.filter(id => validTrickIds.has(id));
+      const weakTrickBtn = document.getElementById("weakTrickBtn");
+      if (weakTrickIds.length > 0) {
+        weakTrickBtn.style.display = "block";
+        document.getElementById("weakTrickCount").textContent = String(weakTrickIds.length);
+      } else {
+        weakTrickBtn.style.display = "none";
+      }
+      const tRec = st.records["trick_16"];
+      document.getElementById("trickBestText").textContent = tRec
+        ? `国試ひっかけ最高記録：ランク ${tRec.bestRank} ／ ${tRec.bestTime.toFixed(1)}秒`
+        : "まだクリア記録がありません";
+
+      // タブ④：まとめ図鑑
+      if (activeTab === "summary") {
+        renderSummaryFilters();
+        renderCheatList();
+        renderSummaryGroupTopics();
+      }
+    }
+
+    function renderSummaryFilters() {
+      const opts = [
+        { key: "all", label: "すべて (28)" },
+        { key: "anatomy", label: "🦴 解剖 (14)" },
+        { key: "physiology", label: "⚡ 生理 (14)" }
+      ];
+      const container = document.getElementById("summaryFilters");
+      container.innerHTML = "";
+      opts.forEach(o => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "filter-chip" + (summaryFilter === o.key ? " active" : "");
+        btn.textContent = o.label;
+        btn.onclick = () => {
+          playSound("tap");
+          summaryFilter = o.key;
+          renderSummaryFilters();
+          renderCheatList();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderCheatList() {
+      const kw = (document.getElementById("summarySearch").value || "").trim().toLowerCase();
+      const filtered = MATCH_ITEMS.filter(it => {
+        if (summaryFilter !== "all" && it.cat !== summaryFilter) return false;
+        if (!kw) return true;
+        return `${it.left} ${it.right} ${it.hint}`.toLowerCase().includes(kw);
+      });
+
+      document.getElementById("summaryCountText").textContent = `${filtered.length}項目`;
+      const listEl = document.getElementById("cheatList");
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div style="text-align:center; padding:16px; color:var(--muted); font-size:0.82rem; font-weight:700;">該当する項目がありません</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(it => {
+        const isAnat = it.cat === "anatomy";
+        return `
+          <div class="cheat-item">
+            <div class="cheat-head">
+              <span class="cheat-name">${escapeHtml(it.left)}</span>
+              <span class="cat-badge ${isAnat ? "anatomy" : "physiology"}">${isAnat ? "🦴 解剖" : "⚡ 生理"}</span>
+            </div>
+            <div><strong>ポイント：</strong>${escapeHtml(it.right)}</div>
+            <div style="color:var(--muted); font-size:0.74rem;">💡 ${escapeHtml(it.hint)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function renderSummaryGroupTopics() {
+      const wrap = document.getElementById("summaryGroupTopics");
+      if (wrap.dataset.rendered === "1") return;
+      wrap.dataset.rendered = "1";
+      wrap.innerHTML = GROUP_TOPICS.map((t, i) => `
+        <div class="group-card">
+          <div class="group-q">お題${i + 1}：${escapeHtml(t.title)}</div>
+          <button class="toggle-answer-btn" type="button" data-idx="${i}">解答・ヒントを見る</button>
+          <div id="sumGroupAns${i}" class="group-ans">${t.answer}</div>
+        </div>
+      `).join("");
+
+      wrap.querySelectorAll(".toggle-answer-btn").forEach(btn => {
+        btn.onclick = () => {
+          playSound("tap");
+          document.getElementById(`sumGroupAns${btn.dataset.idx}`).classList.toggle("open");
+        };
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 7. タブ②：⚡ マッチング（5ペアずつバッチ分割＋弱点復習）
+     * =========================================================================
+     */
+    function startMatchGame(isWeakMode = false) {
+      playSound("tap");
+      lastSession = { tab: "match", courseId: selectedMatchCourse, isWeakMode };
+
+      let pool = [];
+      if (isWeakMode) {
+        const st = loadStorage();
+        pool = MATCH_ITEMS.filter(x => st.weakMatchIds.includes(x.id));
+        if (pool.length === 0) {
+          renderStartScreen();
+          return;
+        }
+      } else if (selectedMatchCourse === "anatomy") {
+        pool = MATCH_ITEMS.filter(x => x.cat === "anatomy");
+      } else if (selectedMatchCourse === "physio") {
+        pool = MATCH_ITEMS.filter(x => x.cat === "physiology");
+      } else {
+        pool = shuffle(MATCH_ITEMS).slice(0, 10);
+      }
+
+      const shuffled = shuffle(pool);
+      const batches = [];
+      for (let i = 0; i < shuffled.length; i += 5) {
+        batches.push(shuffled.slice(i, i + 5));
+      }
+
+      if (matchState.hintTimer) clearTimeout(matchState.hintTimer);
+      matchState = {
+        courseId: selectedMatchCourse,
+        isWeakMode,
+        playedList: pool,
+        batches,
+        batchIndex: 0,
+        currentBatch: [],
+        selectedLeft: null,
+        selectedRight: null,
+        matchedInBatch: 0,
+        clearedTotal: 0,
+        missCount: 0,
+        combo: 0,
+        maxCombo: 0,
+        missedSet: new Set(),
+        hintTimer: null
+      };
+
+      document.getElementById("matchCombo").textContent = "0";
+      document.getElementById("matchHintToast").classList.remove("show");
+      showScreen("matchPlayScreen");
+      startTimer("matchTimer");
+      loadMatchBatch(0);
+    }
+
+    function loadMatchBatch(idx) {
+      matchState.batchIndex = idx;
+      matchState.currentBatch = matchState.batches[idx];
+      matchState.matchedInBatch = 0;
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+      updateMatchRemaining();
+      renderMatchBoard();
+    }
+
+    function updateMatchRemaining() {
+      const rem = matchState.playedList.length - matchState.clearedTotal;
+      document.getElementById("matchRemaining").textContent = String(rem);
+    }
+
+    function renderMatchBoard() {
+      const leftCol = document.getElementById("matchLeftCol");
+      const rightCol = document.getElementById("matchRightCol");
+      leftCol.innerHTML = "";
+      rightCol.innerHTML = "";
+
+      shuffle(matchState.currentBatch).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "match-card";
+        card.textContent = item.left;
+        card.style.borderLeft = `4px solid ${item.cat === "anatomy" ? "#2563eb" : "#d97706"}`;
+        card.dataset.id = item.id;
+        card.onclick = () => selectMatchCard("left", card, item);
+        leftCol.appendChild(card);
+      });
+
+      shuffle(matchState.currentBatch).forEach(item => {
+        const card = document.createElement("div");
+        card.className = "match-card answer-card";
+        card.textContent = item.right;
+        card.dataset.id = item.id;
+        card.onclick = () => selectMatchCard("right", card, item);
+        rightCol.appendChild(card);
+      });
+    }
+
+    function selectMatchCard(side, el, item) {
+      if (el.classList.contains("correct")) return;
+      playSound("tap");
+
+      if (side === "left") {
+        if (matchState.selectedLeft) matchState.selectedLeft.el.classList.remove("selected");
+        matchState.selectedLeft = { el, item };
+        el.classList.add("selected");
+      } else {
+        if (matchState.selectedRight) matchState.selectedRight.el.classList.remove("selected");
+        matchState.selectedRight = { el, item };
+        el.classList.add("selected");
+      }
+
+      if (matchState.selectedLeft && matchState.selectedRight) {
+        checkMatchPair();
+      }
+    }
+
+    function checkMatchPair() {
+      const l = matchState.selectedLeft;
+      const r = matchState.selectedRight;
+      matchState.selectedLeft = null;
+      matchState.selectedRight = null;
+
+      if (l.item.id === r.item.id) {
+        playSound("ok");
+        l.el.classList.remove("selected");
+        r.el.classList.remove("selected");
+        l.el.classList.add("correct");
+        r.el.classList.add("correct");
+
+        matchState.combo++;
+        if (matchState.combo > matchState.maxCombo) matchState.maxCombo = matchState.combo;
+        document.getElementById("matchCombo").textContent = String(matchState.combo);
+
+        if (matchState.isWeakMode && !matchState.missedSet.has(l.item.id)) {
+          removeWeak("weakMatchIds", l.item.id);
+        }
+
+        matchState.matchedInBatch++;
+        matchState.clearedTotal++;
+        updateMatchRemaining();
+
+        if (matchState.matchedInBatch === matchState.currentBatch.length) {
+          setTimeout(() => {
+            if (matchState.batchIndex + 1 < matchState.batches.length) {
+              loadMatchBatch(matchState.batchIndex + 1);
+            } else {
+              finishMatchGame();
+            }
+          }, 320);
+        }
+      } else {
+        playSound("ng");
+        matchState.missCount++;
+        matchState.combo = 0;
+        document.getElementById("matchCombo").textContent = "0";
+
+        matchState.missedSet.add(l.item.id);
+        addWeak("weakMatchIds", l.item.id);
+
+        l.el.classList.remove("selected");
+        r.el.classList.remove("selected");
+        l.el.classList.add("wrong");
+        r.el.classList.add("wrong");
+
+        setTimeout(() => {
+          l.el.classList.remove("wrong");
+          r.el.classList.remove("wrong");
+        }, 380);
+
+        showToast("matchHintToast", `💡 ${l.item.left}：${l.item.hint}`, matchState, false);
+      }
+    }
+
+    function finishMatchGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+
+      const rank = calcRank(matchState.missCount);
+      let isNewRecord = false;
+      if (!matchState.isWeakMode) {
+        isNewRecord = saveCourseRecord(`match_${matchState.courseId}`, elapsedSec, rank);
+      }
+
+      const missed = matchState.playedList.filter(it => matchState.missedSet.has(it.id));
+      renderCommonResult({
+        rank,
+        timeSec: elapsedSec,
+        misses: matchState.missCount,
+        isNewRecord,
+        thirdLabel: "最大連続",
+        thirdValue: `${matchState.maxCombo}回`,
+        reviewTitle: missed.length > 0 ? "今回ミスした項目（弱点リストに登録済み）" : "今回の結果",
+        reviewHtml: missed.length > 0
+          ? missed.map(it => `
+              <div class="review-item">
+                <div class="review-name">${escapeHtml(it.left)}</div>
+                <div><strong>正解：</strong>${escapeHtml(it.right)}</div>
+                <div style="color:var(--muted);">💡 ${escapeHtml(it.hint)}</div>
+              </div>
+            `).join("")
+          : `<div class="perfect-box">🎉 ミスなしパーフェクト！呼吸器の解剖・生理がしっかり定着しています！</div>`
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 8. タブ③：🎯 国試ひっかけ 〇✕仕分け（全16問）
+     * =========================================================================
+     */
+    function startTrickGame(isWeakMode = false) {
+      playSound("tap");
+      lastSession = { tab: "trick", isWeakMode };
+
+      let pool = [...TRICK_QUESTIONS];
+      if (isWeakMode) {
+        const st = loadStorage();
+        pool = TRICK_QUESTIONS.filter(q => st.weakTrickIds.includes(q.id));
+        if (pool.length === 0) {
+          renderStartScreen();
+          return;
+        }
+      }
+
+      if (trickState.hintTimer) clearTimeout(trickState.hintTimer);
+      trickState = {
+        isWeakMode,
+        questions: shuffle(pool),
+        index: 0,
+        missCount: 0,
+        combo: 0,
+        maxCombo: 0,
+        missedList: [],
+        isLocked: false,
+        hintTimer: null
+      };
+
+      document.getElementById("trickMiss").textContent = "0";
+      document.getElementById("trickHintToast").classList.remove("show", "ok-toast");
+      showScreen("trickPlayScreen");
+      renderTrickQuestion();
+      startTimer("trickTimer");
+    }
+
+    function renderTrickQuestion() {
+      const q = trickState.questions[trickState.index];
+      const total = trickState.questions.length;
+      const pct = Math.round((trickState.index / total) * 100);
+
+      document.getElementById("trickProgress").textContent = `${trickState.index + 1} / ${total}`;
+      document.getElementById("trickProgressBar").style.width = `${pct}%`;
+
+      const badge = document.getElementById("trickCatBadge");
+      const isAnat = q.cat === "anatomy";
+      badge.className = `cat-badge ${isAnat ? "anatomy" : "physiology"}`;
+      badge.textContent = isAnat ? "🦴 解剖学" : "⚡ 生理学";
+
+      document.getElementById("trickPromptText").textContent = q.text;
+      document.getElementById("trickPromptCard").classList.remove("flash-ok", "flash-ng");
+    }
+
+    function handleTrickAnswer(val) {
+      if (trickState.isLocked) return;
+      trickState.isLocked = true;
+
+      const q = trickState.questions[trickState.index];
+      const card = document.getElementById("trickPromptCard");
+
+      if (val === q.answer) {
+        playSound("ok");
+        card.classList.add("flash-ok");
+        trickState.combo++;
+        if (trickState.combo > trickState.maxCombo) trickState.maxCombo = trickState.combo;
+        if (trickState.isWeakMode) removeWeak("weakTrickIds", q.id);
+        showToast("trickHintToast", `⭕ 正解！ ${q.hint}`, trickState, true);
+        setTimeout(advanceTrickQuestion, 400);
+      } else {
+        playSound("ng");
+        card.classList.add("flash-ng");
+        trickState.missCount++;
+        trickState.combo = 0;
+        document.getElementById("trickMiss").textContent = String(trickState.missCount);
+        trickState.missedList.push(q);
+        addWeak("weakTrickIds", q.id);
+        showToast("trickHintToast", `❌ 正解は【${q.answer ? "⭕ 正しい" : "❌ 誤り"}】！ ${q.hint}`, trickState, false);
+        setTimeout(advanceTrickQuestion, 680);
+      }
+    }
+
+    function advanceTrickQuestion() {
+      trickState.index++;
+      if (trickState.index >= trickState.questions.length) {
+        document.getElementById("trickProgressBar").style.width = "100%";
+        finishTrickGame();
+      } else {
+        renderTrickQuestion();
+        trickState.isLocked = false;
+      }
+    }
+
+    function finishTrickGame() {
+      stopTimer();
+      elapsedSec = (performance.now() - startTime) / 1000;
+      playSound("clear");
+
+      const rank = calcRank(trickState.missCount);
+      let isNewRecord = false;
+      if (!trickState.isWeakMode) {
+        isNewRecord = saveCourseRecord("trick_16", elapsedSec, rank);
+      }
+
+      renderCommonResult({
+        rank,
+        timeSec: elapsedSec,
+        misses: trickState.missCount,
+        isNewRecord,
+        thirdLabel: "最大連続",
+        thirdValue: `${trickState.maxCombo}回`,
+        reviewTitle: trickState.missedList.length > 0 ? "今回ミスした国試ひっかけ（弱点リストに登録済み）" : "今回の結果",
+        reviewHtml: trickState.missedList.length > 0
+          ? trickState.missedList.map(q => `
+              <div class="review-item">
+                <div class="review-name">${escapeHtml(q.text)}</div>
+                <div><strong>正解：</strong>${q.answer ? "⭕ 正しい" : "❌ 誤り"}</div>
+                <div style="color:var(--muted);">💡 ${escapeHtml(q.hint)}</div>
+              </div>
+            `).join("")
+          : `<div class="perfect-box">🎉 全問パーフェクト！呼吸器の国試ひっかけを完全に攻略しました！</div>`
+      });
+    }
+
+    /**
+     * =========================================================================
+     * 9. トースト & 共通リザルト画面
+     * =========================================================================
+     */
+    function showToast(elId, text, stateObj, isOk = false) {
+      const toast = document.getElementById(elId);
+      toast.textContent = text;
+      toast.className = `hint-toast show${isOk ? " ok-toast" : ""}`;
+      if (stateObj.hintTimer) clearTimeout(stateObj.hintTimer);
+      stateObj.hintTimer = setTimeout(() => {
+        toast.classList.remove("show");
+      }, 3600);
+    }
+
+    function renderCommonResult({ rank, timeSec, misses, isNewRecord, thirdLabel, thirdValue, reviewTitle, reviewHtml }) {
+      const subText = rank === "S"
+        ? "パーフェクト！呼吸器の解剖・生理がしっかり定着しています！"
+        : (rank === "A" ? "素晴らしい！あと少しでノーミスSランクです！" : "クリアおめでとう！解説を見直してリベンジしよう！");
+
+      document.getElementById("newRecordBadge").style.display = isNewRecord ? "inline-block" : "none";
+      const rankEl = document.getElementById("rankBadge");
+      rankEl.textContent = rank;
+      rankEl.className = `rank-badge ${rank}`;
+
+      document.getElementById("resultSub").textContent = subText;
+      document.getElementById("finalTime").textContent = `${timeSec.toFixed(1)}秒`;
+      document.getElementById("finalMiss").textContent = `${misses}回`;
+      document.getElementById("finalThirdLabel").textContent = thirdLabel;
+      document.getElementById("finalThirdValue").textContent = thirdValue;
+
+      const topic = GROUP_TOPICS[Math.floor(Math.random() * GROUP_TOPICS.length)];
+      document.getElementById("topicTarget").textContent = topic.title;
+      const ansEl = document.getElementById("topicAnswer");
+      ansEl.classList.remove("open");
+      ansEl.innerHTML = topic.answer;
+
+      document.getElementById("reviewSectionTitle").textContent = reviewTitle;
+      document.getElementById("reviewList").innerHTML = reviewHtml;
+
+      showScreen("resultScreen");
+    }
+
+    /**
+     * =========================================================================
+     * 10. 【独立モジュール】国家試験過去問に挑戦（KokushiModule：全34問）
+     *     localStorageキー: ot_kokushi_respiratory
+     * =========================================================================
+     */
+    const KOKUSHI_STORAGE_KEY = "ot_kokushi_respiratory";
+
+    const KOKUSHI_DATA = [
+      // --- 解剖学 15問 ---
+      { id:"58-PM-56", cat:"anatomy", meta:"第58回 午後 問56", q:"左肺の内側面に接するのはどれか。", choices:["気管","横隔膜","奇静脈","上大静脈","大動脈弓"], answers:[5], point:"左肺の内側面には大動脈弓や胸大動脈、食道が接する。奇静脈・上大静脈は右肺内側面に接する。", notes:["× 気管は主に右肺内側面（上部）に接する。","× 横隔膜は肺の下面（横隔面）に接する。","× 奇静脈は右肺内側面に接する。","× 上大静脈は右肺内側面に接する。","○ 大動脈弓は左肺内側面に接し、大動脈弓溝をつくる。"] },
+      { id:"53-AM-58", cat:"anatomy", meta:"第53回 午前 問58", q:"呼吸器の解剖について正しいのはどれか。", choices:["細気管支には軟骨がある。","胸膜腔は吸気時に拡大する。","肺の栄養血管は肺動脈である。","肺尖は鎖骨と同じ高さに位置する。","右主気管支は左主気管支よりも短い。"], answers:[5], point:"右主気管支は約3cmで左（約5cm）より短く太く垂直に近い。細気管支には軟骨がなく、肺の栄養血管は気管支動脈である。", notes:["× 細気管支には軟骨はない（区域気管支まで軟骨あり）。","× 吸気時は肺の膨張により胸膜腔は狭くなる（陰圧は強まる）。","× 肺の栄養血管は気管支動脈（肺動脈は機能血管）。","× 肺尖は鎖骨より2〜3cm上方に突き出している。","○ 右主気管支（約3cm）は左主気管支（約5cm）より短い。"] },
+      { id:"47-PM-57", cat:"anatomy", meta:"第47回 午後 問57", q:"左肺の内側面が接するのはどれか。2つ選べ。", choices:["食道","奇静脈","大動脈弓","上大静脈","下大静脈"], answers:[1,3], point:"左肺の内側面は上部で食道、その下で大動脈弓・胸大動脈と接している。", notes:["○ 左肺の内側面に接する。","× 右肺内側面に接する。","○ 左肺の内側面に接する。","× 右肺内側面に接する。","× 右肺内側面に接する。"] },
+      { id:"57-PM-58", cat:"anatomy", meta:"第57回 午後 問58", q:"胸部の解剖について正しいのはどれか。", choices:["縦隔後面は心臓である。","肺栄養血管は肺動脈である。","区域気管支は左右5本ずつある。","胸骨柄と第3肋骨は関節を形成する。","臓側胸膜と壁側胸膜は連続している。"], answers:[5], point:"肺表面を覆う臓側胸膜と胸壁内面を覆う壁側胸膜は肺門で折り返して連続している。", notes:["× 心臓は縦隔の中部に位置する（後部には食道・胸大動脈など）。","× 栄養血管は気管支動脈、機能血管は肺動脈。","× 区域気管支は右10本、左8〜9本ある。","× 胸骨柄は第1肋骨（および第2肋骨の上縁）と関節をつくる。","○ 臓側胸膜と壁側胸膜は肺門で連続している。"] },
+      { id:"46-AM-58", cat:"anatomy", meta:"第46回 午前 問58", q:"気管について正しいのはどれか。2つ選べ。", choices:["気管は食道の背側にある","気管分岐角は約70°である","右主気管支は左主気管支よりも太い","気管は第2胸椎の高さで左右に分岐する","左主気管支は胸大動脈の背側から肺に入る"], answers:[2,3], point:"気管は食道の腹側を通り、第4〜5胸椎の高さで約70°の分岐角で左右に分かれる。右主気管支は左より太い。", notes:["× 気管は食道の前面（腹側）にある。","○ 左右の主気管支のなす角（気管分岐角）は約70°である。","○ 右主気管支は左より太く短い。","× 第4〜5胸椎の高さで分岐する。","× 左主気管支は胸大動脈の前面（腹側）を通って左肺門に入る。"] },
+      { id:"45-PM-58", cat:"anatomy", meta:"第45回 午後 問58", q:"正しいのはどれか。2つ選べ。", choices:["気管支には線毛がある","気管支の分岐角は左よりも右が大きい","細気管支でガス交換が行われている","壁側胸膜が肺表面に接している","縦隔には食道が通っている"], answers:[1,5], point:"気管支内面は多列線毛上皮で覆われ、縦隔後部には食道が通る。", notes:["○ 気管・気管支粘膜は多列線毛上皮で線毛をもつ。","× 正中線に対する分岐角は左（約45〜50°）の方が右（約25°）より大きい。","× ガス交換は主に肺胞（および呼吸細気管支）で行われる。","× 肺表面に接するのは臓側胸膜（肺胸膜）。","○ 縦隔（後部）には食道・胸大動脈・胸管などが通る。"] },
+      { id:"42-PM-17", cat:"anatomy", meta:"第42回 午後 問17", q:"正しいのはどれか。2つ選べ。", choices:["左肺は3葉、右肺は2葉に分かれる","気管支は心臓の前面に位置する","気管は食道の前面にある","右気管支の分岐角は左気管支の分岐角より大きい","横隔膜は右側が左側より高い"], answers:[3,5], point:"気管は食道の前面に位置し、横隔膜は下方に肝臓があるため右側が左側より高い。", notes:["× 右肺が3葉、左肺が2葉である。","× 気管支は心臓の頭側（上後方）に位置する。","○ 気管は食道の前面（腹側）を下行する。","× 左気管支の分岐角の方が大きい。","○ 右下方に肝臓があるため、横隔膜は右側が左側より高い。"] },
+      { id:"58-AM-56", cat:"anatomy", meta:"第58回 午前 問56", q:"肺の構造で正しいのはどれか。", choices:["左肺には3本の葉気管支がある。","1本の葉気管支は6本の区域気管支に分かれる。","左肺には12本の区域気管支がある。","細気管支は軟骨を欠く。","左右の肺には約5,000万個の肺胞が存在する。"], answers:[4], point:"細気管支では気管支軟骨が消失し平滑筋が発達する。肺胞は左右で約3〜6億個存在する。", notes:["× 左肺は2葉なので葉気管支は2本（右肺は3本）。","× 1本の葉気管支は2〜5本の区域気管支に分かれる。","× 区域気管支は左肺で8〜9本（右肺は10本）。","○ 細気管支は軟骨を欠く。","× 肺胞は左右合わせて約3〜6億個存在する。"] },
+      { id:"49-PM-58", cat:"anatomy", meta:"第49回 午後 問58", q:"呼吸器について正しいのはどれか。", choices:["上気道とは鼻腔から咽頭までのことをいう","終末細気管支分岐の次は肺胞である","気管支は右より左の方が太く短い","輪状軟骨は弾性軟骨である","左肺門は右より高位である"], answers:[1], anyOf:[1,5], point:"上気道は鼻腔〜咽頭（または喉頭までとする説あり）、また左肺門は大動脈弓の下を通る関係や心臓の位置関係から右よりやや高位となる（厚労省複数正解：1または5）。", notes:["○ 鼻腔〜咽頭を上気道とする（厚労省正解）。","× 終末細気管支の次は呼吸細気管支である。","× 右の方が太く短い。","× 輪状軟骨は硝子軟骨である（喉頭蓋軟骨が弾性軟骨）。","○ 左肺門は右肺門より高位である（厚労省正解）。"] },
+      { id:"44-PM-17", cat:"anatomy", meta:"第44回 午後 問17", q:"正しいのはどれか。", choices:["気管は食道の背側に位置する","気管は第2胸椎の高さで左右に分岐する","気管支は心臓の前面で肺に入る","気管支の最末梢は区域気管支である","気管支周辺には多数のリンパ節がある"], answers:[5], point:"肺門・気管支周辺には多数のリンパ節（肺門リンパ節・気管気管支リンパ節）が存在する。", notes:["× 気管は食道の前面（腹側）にある。","× 第4〜5胸椎の高さで分岐する。","× 心臓の頭側（上方）で肺に入る。","× 区域気管支の先に細気管支・終末細気管支・呼吸細気管支・肺胞がある。","○ 気管支・肺門周辺には多数のリンパ節が分布する。"] },
+      { id:"50-AM-58", cat:"anatomy", meta:"第50回 午前 問58", q:"胸部の解剖について正しいのはどれか。", choices:["縦隔の後面は心臓である","肺の栄養血管は肺動脈である","区域気管支は左右10本ずつある","第3肋骨は胸骨柄と関節を形成する","臓側胸膜と壁側胸膜とは連続している"], answers:[5], point:"臓側胸膜と壁側胸膜は肺門部で連続し、その間の閉じた空間が胸膜腔である。", notes:["× 縦隔の後壁は脊柱、心臓は縦隔の中部。","× 肺の栄養血管は気管支動脈。","× 右10本、左8〜9本である。","× 第3肋骨は胸骨体と関節を形成する。","○ 両胸膜は肺門で連続している。"] },
+      { id:"48-AM-59", cat:"anatomy", meta:"第48回 午前 問59", q:"呼吸器について正しいのはどれか。", choices:["咽頭はC7～C8の高さにある","輪状軟骨は弾性軟骨である","成人の喉頭から気管支までの距離は20～25cmである","気管の延長線に対する気管支の分岐角度は右より左の方が大きい","終末細気管支は肺胞に開口する"], answers:[4], point:"正中線に対する分岐角は右約25°、左約45〜50°で左の方が大きい。", notes:["× 咽頭下端は第6頸椎（C6）の高さにある。","× 輪状軟骨は硝子軟骨である。","× 成人の気管の長さは約10〜12cmである。","○ 右約25°に対し左約45〜50°で左の方が大きい。","× 終末細気管支→呼吸細気管支→肺胞管→肺胞嚢→肺胞と続く。"] },
+      { id:"59-AM-58", cat:"anatomy", meta:"第59回 午前 問58", q:"呼吸器で正しいのはどれか。", choices:["気管支は下気道に含まれる。","輪状軟骨は弾性軟骨である。","気管の長さは約20cmである。","咽頭の下端はC8の位置にある。","気管の延長線に対する分岐角度は左気管支より右気管支の方が大きい。"], answers:[1], point:"気管・気管支は下気道に含まれる。気管は約10cm、咽頭下端はC6である。", notes:["○ 気管・気管支・肺胞は下気道に含まれる。","× 輪状軟骨は硝子軟骨である。","× 気管の長さは約10〜12cmである。","× 咽頭下端はC6の高さにある。","× 分岐角度は左気管支の方が大きい（そのため異物は右に入りやすい）。"] },
+      { id:"55-AM-57", cat:"anatomy", meta:"第55回 午前 問57", q:"気管支について正しいのはどれか。", choices:["気管支には平滑筋がある。","左主気管支は右主気管支より短い。","気管支の内表面は扁平上皮で覆われる。","気管分岐部は食道の第1狭窄部にある。","気管の延長線に対する気管支の分岐角度は左より右の方が大きい。"], answers:[1], point:"気管・気管支壁には平滑筋があり、自律神経により気道径が調節される。", notes:["○ 気管支壁には平滑筋が存在する。","× 右主気管支の方が短い。","× 内表面は多列線毛上皮で覆われる。","× 気管分岐部は食道の第2狭窄部（T4高さ）にある。","× 分岐角度は左の方が大きい。"] },
+      { id:"61-AM-56", cat:"anatomy", meta:"第61回 午前 問56", q:"呼吸器で正しいのはどれか。", choices:["鼻前庭は粘膜で覆われる。","咽頭は中耳と交通する。","喉頭は下気道に含まれる。","気管は第4頸椎の高さから始まる。","気管分岐部は食道の第1狭窄部にある。"], answers:[2], point:"咽頭鼻部の両側壁には耳管咽頭口が開口しており、中耳（鼓室）と交通している。", notes:["× 鼻前庭は皮膚（鼻毛あり）で覆われる。","○ 咽頭鼻部は耳管を介して中耳（鼓室）と交通する。","× 国試基準では鼻腔・咽頭・喉頭を上気道に含める扱い（本問では誤り肢）。","× 気管は第6頸椎（C6）の高さから始まる。","× 気管分岐部は食道の第2狭窄部にある（第1狭窄部はC6の食道起始部）。"] },
+
+      // --- 生理学 19問 ---
+      { id:"60-AM-70", cat:"physiology", meta:"第60回 午前 問70", q:"肺気量分画のうちの2つを用いて肺胞換気量を算出する場合、使用するのはどれか。2つ選べ。", choices:["残気量","1回換気量","死腔換気量","予備吸気量","予備呼気量"], answers:[2,3], point:"実際にガス交換に預かる肺胞換気量は「1回換気量 − 死腔換気量」（1分間あたりなら×呼吸数）で求める。", notes:["× 肺胞換気量の算出には用いない。","○ 1回換気量から死腔換気量を引いて求める。","○ 解剖学的死腔（約150mL）を差し引く必要がある。","× 肺胞換気量の算出には用いない。","× 肺胞換気量の算出には用いない。"] },
+      { id:"55-AM-73", cat:"physiology", meta:"第55回 午前 問73", q:"肺機能検査とその説明の組合せで正しいのはどれか。", choices:["1秒量 － 安静呼気の呼出開始から1秒間に呼出した肺気量","残気量 － 安静呼気位に肺内に残存した肺気量","肺活量 － 最大吸気位からゆっくりと最大呼気位まで呼出した肺気量","拘束性換気障害 － %肺活量90%未満","閉塞性換気障害 － 1秒率80%未満"], answers:[3], point:"肺活量は最大吸気位から最大呼気位まで呼出した肺気量。拘束性は%肺活量80%未満、閉塞性は1秒率70%未満。", notes:["× 努力呼気の開始から1秒間の呼出量である。","× 最大呼気位に肺内に残存する量（安静呼気位に残るのは機能的残気量）。","○ 最大吸気位からゆっくりと最大呼気位まで呼出した量である。","× 拘束性換気障害は%肺活量80%未満である。","× 閉塞性換気障害は1秒率70%未満である。"] },
+      { id:"58-AM-69", cat:"physiology", meta:"第58回 午前 問69", q:"肺活量算出に最低限必要な肺気量分画はどれか。2つ選べ。", choices:["予備吸気量","予備呼気量","1回換気量","全肺気量","残気量"], answers:[4,5], point:"全肺気量 ＝ 肺活量 ＋ 残気量 なので、肺活量 ＝ 全肺気量 − 残気量 の2つで算出できる。", notes:["× 予備吸気量・1回換気量・予備呼気量なら3つ必要。","× 3つの合計が必要になる。","× 3つの合計が必要になる。","○ 全肺気量から残気量を引けば肺活量が求まる。","○ 肺活量 ＝ 全肺気量 − 残気量。"] },
+      { id:"55-AM-64", cat:"physiology", meta:"第55回 午前 問64", q:"呼吸生理の説明で正しいのはどれか。", choices:["呼吸中枢は視床下部にある。","外肋間筋は安静呼吸の呼気筋として作用する。","内呼吸とは肺胞と毛細血管との間のガス交換をいう。","動脈血二酸化炭素分圧が上昇するとヘモグロビンから酸素が解離しやすくなる。","頸動脈小体は動脈血酸素分圧よりも動脈血二酸化炭素分圧の変化を感知しやすい。"], answers:[4], point:"PaCO2上昇やpH低下により酸素解離曲線は右方移動し、ヘモグロビンから酸素が解離しやすくなる（Bohr効果）。", notes:["× 呼吸中枢は延髄（および橋）にある。","× 外肋間筋は吸気筋として作用する。","× 肺胞と毛細血管のガス交換は外呼吸（内呼吸は組織細胞との交換）。","○ Bohr効果により組織へ酸素を渡しやすくなる。","× 頸動脈小体（末梢化学受容器）は主に酸素分圧（PaO2）低下に敏感である。"] },
+      { id:"49-AM-65", cat:"physiology", meta:"第49回 午前 問65", q:"呼吸運動の促進要因として正しいのはどれか。", choices:["気道の拡張","四肢の運動","髄液のpH上昇","動脈血酸素分圧の上昇","肺胞二酸化炭素分圧の低下"], answers:[2], point:"四肢の運動、PaCO2上昇、PaO2低下、pH低下などが呼吸運動を促進する。", notes:["× 伸展受容器が興奮し呼吸は抑制される。","○ 筋・関節からの固有感覚入力や代謝亢進により呼吸が促進される。","× pH低下（酸性化）で呼吸が促進される。","× 酸素分圧の低下で促進される。","× 二酸化炭素分圧の上昇で促進される。"] },
+      { id:"54-AM-77", cat:"physiology", meta:"第54回 午前 問77", q:"肺気量で正しいのはどれか。2つ選べ。", choices:["1秒率=1秒量÷％肺活量","機能的残気量＝予備吸気量＋残気量","最大吸気量＝1回換気量＋予備吸気量","残気量＝全肺気量－肺活量","肺活量＝予備吸気量＋予備呼気量"], answers:[3,4], point:"最大吸気量＝1回換気量＋予備吸気量、残気量＝全肺気量−肺活量である。", notes:["× 1秒率 ＝ 1秒量 ÷ 努力性肺活量 × 100。","× 機能的残気量 ＝ 予備呼気量 ＋ 残気量。","○ 最大吸気量 ＝ 1回換気量 ＋ 予備吸気量。","○ 残気量 ＝ 全肺気量 − 肺活量。","× 1回換気量が抜けている（予備吸気量＋1回換気量＋予備呼気量）。"] },
+      { id:"60-AM-64", cat:"physiology", meta:"第60回 午前 問64", q:"呼吸の調節機構で正しいのはどれか。", choices:["呼吸中枢は視床下部にある。","末梢の化学受容器は椎骨動脈にある。","横隔膜や肋間筋は随意的に収縮できない。","末梢の化学受容器は酸素分圧の上昇により興奮する。","肺の伸展受容器の興奮は迷走神経を介して呼吸中枢に伝わる。"], answers:[5], point:"肺の伸展受容器からの求心性信号は迷走神経を介して延髄呼吸中枢へ伝わり吸気を抑制する（Hering-Breuer反射）。", notes:["× 呼吸中枢は延髄にある。","× 末梢化学受容器は頸動脈小体・大動脈小体にある。","× 横隔膜・肋間筋は骨格筋であり随意的に収縮できる。","× 酸素分圧の低下により興奮する。","○ Hering-Breuer反射の求心路は迷走神経である。"] },
+      { id:"59-PM-63", cat:"physiology", meta:"第59回 午後 問63", q:"呼吸の生理で正しいのはどれか。", choices:["呼気時に横隔神経の活動電位が生じる。","迷走神経が亢進すると気道抵抗は低下する。","肺コンプライアンスが増加すると機能的残気量は減少する。","pHが上昇すると酸素はヘモグロビンから解離しやすくなる。","呼吸商は単位時間あたりの二酸化炭素産生量と酸素消費量の比である。"], answers:[5], point:"呼吸商（RQ）＝ CO2産生量 ÷ O2消費量。糖質1.0、蛋白質0.8、脂質0.7である。", notes:["× 横隔膜が収縮する吸気時に活動電位が生じる。","× 迷走神経（副交感）亢進で気管支は収縮し気道抵抗は増加する。","× コンプライアンス増加（肺気腫など）で機能的残気量は増加する。","× pH低下（酸性化）で酸素が解離しやすくなる（Bohr効果）。","○ 呼吸商 ＝ 二酸化炭素産生量 ÷ 酸素消費量。"] },
+      { id:"42-PM-27", cat:"physiology", meta:"第42回 午後 問27", q:"誤っているのはどれか。", choices:["残気量 ＝ 全肺気量 － 肺活量","肺活量 ＝ 予備呼気量 ＋ 最大吸気量","予備吸気量 ＝ 最大吸気量 － 1回換気量","予備呼気量 ＝ 全肺気量 － 最大吸気量","機能的残気量 ＝ 予備呼気量 ＋ 残気量"], answers:[4], point:"全肺気量 − 最大吸気量 ＝ 機能的残気量（予備呼気量＋残気量）となる。", notes:["○ 正しい公式である。","○ 予備呼気量＋（1回換気量＋予備吸気量）＝肺活量。","○ 正しい公式である。","× 全肺気量 − 最大吸気量 ＝ 機能的残気量である。","○ 正しい公式である。"] },
+      { id:"59-AM-64", cat:"physiology", meta:"第59回 午前 問64", q:"肺拡散能に影響を与えるのはどれか。2つ選べ。", choices:["ヘモグロビン","死腔換気量","肺胞表面積","気道抵抗","残気量"], answers:[1,3], point:"肺拡散能はガス交換面の面積（肺胞表面積）、肺胞膜の厚さ、および酸素と結合するヘモグロビン量に影響を受ける。", notes:["○ 貧血などでヘモグロビンが減ると肺拡散能は低下する。","× 死腔は気道内ガスであり拡散能には影響しない。","○ 肺気腫などで肺胞表面積が減ると拡散能は低下する。","× 気道抵抗は換気に影響するが拡散能には影響しない。","× 残気量は拡散能には直接影響しない。"] },
+      { id:"52-AM-68", cat:"physiology", meta:"第52回 午前 問68", q:"老化に伴う生理機能の変化で正しいのはどれか。", choices:["血管抵抗は低下する","残気量は減少する","心拍出量は増加する","肺活量は増加する","予備呼気量は減少する"], answers:[5], point:"加齢により肺の弾性収縮力が低下するため、残気量は増加し、肺活量や予備呼気量は減少する。", notes:["× 動脈硬化により血管抵抗は増加する。","× 残気量は増加する。","× 心拍出量は減少する。","× 肺活量は減少する。","○ 予備呼気量は加齢とともに減少する。"] },
+      { id:"61-PM-64", cat:"physiology", meta:"第61回 午後 問64", q:"呼吸生理で正しいのはどれか。", choices:["シャント時の換気血流比は増加している。","肺伸展受容器の興奮は吸気促進に作用する。","肺胞の酸素の拡散能は二酸化炭素よりも高い。","pHが増加すると酸素解離曲線は右方へ移動する。","動脈血二酸化炭素分圧が増加するとpHは低下する。"], answers:[5], point:"PaCO2が増加すると血中の炭酸（H+）が増え、血液は酸性に傾きpHが低下する（呼吸性アシドーシス）。", notes:["× シャント時は換気が減るため換気血流比は低下する。","× 吸気抑制に作用する（Hering-Breuer反射）。","× CO2の拡散能はO2の約20倍高い。","× pH増加（アルカリ性）では左方移動する。","○ PaCO2増加によりpHは低下する。"] },
+      { id:"61-PM-69", cat:"physiology", meta:"第61回 午後 問69", q:"呼吸商で正しいのはどれか。", choices:["換気障害の指標である。","長時間の運動で増加する。","蛋白質の呼吸商は脂質より大きい。","糖質の燃焼が多くなると低下する。","二酸化炭素排出量から酸素消費量を引いた値である。"], answers:[3], point:"呼吸商は糖質1.00、蛋白質0.80、脂質0.71であり、蛋白質の方が脂質より大きい。", notes:["× エネルギー基質（栄養素）の利用割合の指標である。","× 長時間運動では脂質利用が増えるため低下する。","○ 蛋白質（0.80）は脂質（0.71）より大きい。","× 糖質（1.00）の燃焼が増えると上昇する。","× 引き算ではなく比（CO2排出量÷O2消費量）である。"] },
+      { id:"47-AM-65", cat:"physiology", meta:"第47回 午前 問65", q:"呼吸生理について誤っているのはどれか。", choices:["強い不安があると呼吸は促進される","O2の運搬は酸化ヘモグロビンが行う","嚥下反射が起こると呼吸が一時停止する","血中CO2分圧が増加すると呼吸が抑制される","呼吸中枢は吸息中枢と呼息中枢とに分かれている"], answers:[4], anyOf:[2,4], point:"血中CO2分圧が増加すると呼吸は促進される。またO2と結合したものは「酸化」ではなく「酸素化（オキシ）ヘモグロビン」とするため厚労省複数正解（2または4）。", notes:["○ 交感神経優位となり呼吸は促進される。","× 正確には「酸素化ヘモグロビン」である（厚労省正解）。","○ 誤嚥防止のため嚥下時無呼吸が起こる。","× 血中CO2分圧増加は強力な呼吸促進因子である（厚労省正解）。","○ 延髄に吸息中枢と呼息中枢がある。"] },
+      { id:"46-PM-64", cat:"physiology", meta:"第46回 午後 問64", q:"CO2と換気との関係で正しいのはどれか。", choices:["換気が低下すると呼吸性アルカローシスを生じる","代謝性アシドーシスでは換気が増加する","PaCO2は通常24Torrに維持されている","PaCO2は呼吸性アルカローシスで上昇する","PaCO2が低下すると換気が増大する"], answers:[2], point:"代謝性アシドーシスでは酸を代償するため、肺からのCO2排出を増やそうと換気が増加する。", notes:["× 換気低下ではCO2が貯留し呼吸性アシドーシスを生じる。","○ 呼吸性代償として換気が増加する（Kussmaul呼吸など）。","× 正常PaCO2は約40±5 Torrである。","× 呼吸性アルカローシス（過換気）ではPaCO2は低下する。","× PaCO2が低下すると換気は抑制される。"] },
+      { id:"52-AM-64", cat:"physiology", meta:"第52回 午前 問64", q:"健常者の安静時呼吸について正しいのはどれか。", choices:["呼吸数は25/分程度である","呼気時の気道内圧は陽圧である","呼気時の胸腔内圧は陽圧である","呼気時に外肋間筋の収縮がみられる","吸気時に胸鎖乳突筋の収縮がみられる"], answers:[2], point:"呼気時は肺の弾性収縮により気道内圧（肺胞内圧）が大気圧より高い陽圧となり空気が外へ出る。胸腔内圧は常に陰圧。", notes:["× 安静時呼吸数は12〜20回/分程度である。","○ 呼気時の気道内圧は陽圧となる。","× 胸腔内圧は吸気時も呼気時も常に陰圧である。","× 外肋間筋は吸気筋である。","× 胸鎖乳突筋は努力吸気時の呼吸補助筋である。"] },
+      { id:"48-AM-65", cat:"physiology", meta:"第48回 午前 問65", q:"咳反射について正しいのはどれか。", choices:["肺胞の受容器刺激によって誘発される","吸気と呼気相の間に声門が閉鎖する","カプサイシンの吸入で抑制される","反射の中枢は大脳皮質にある","流速はおよそ1l/秒である"], answers:[2], point:"咳反射は深い吸気→声門閉鎖して胸腔内圧上昇→声門を急開放して爆発的呼出、の順で生じる。", notes:["× 気管・気管支粘膜の受容器刺激によって誘発される。","○ 吸気と呼気相の間で声門を閉鎖し肺内圧を高める。","× カプサイシン吸入は咳反射を強く誘発する。","× 反射中枢は延髄（脳幹）にある。","× 咳の呼気流速はさらに速い（数L/秒以上）。"] },
+      { id:"53-AM-86", cat:"physiology", meta:"第53回 午前 問86", q:"スパイロメトリーで計測できないのはどれか。", choices:["1秒量","予備吸気量","1回換気量","最大吸気量","機能的残気量"], answers:[5], point:"スパイロメトリーでは最大呼気後も肺に残る「残気量」および残気量を含む「機能的残気量」「全肺気量」は直接計測できない。", notes:["○ スパイロメトリーで計測可能。","○ スパイロメトリーで計測可能。","○ スパイロメトリーで計測可能。","○ スパイロメトリーで計測可能。","× 残気量を含むためスパイロメトリーでは直接計測できない。"] },
+      { id:"46-AM-64", cat:"physiology", meta:"第46回 午前 問64", q:"循環生理で正しいのはどれか。", choices:["Valsalva（バルサルバ）試験中は一回拍出量が増加する","Aschner（アシュネル）試験では心拍数が増加する","頸動脈洞マッサージでは心拍数が増加する","右心房への静脈環流は吸気時に増加する","臥位と立位では静脈環流に大きな変化はない"], answers:[4], point:"吸気時は胸腔内圧がより強い陰圧となるため、胸腔内の静脈（大静脈・右心房）への静脈還流が増加する（呼吸ポンプ作用）。", notes:["× いきみにより胸腔内圧が上昇し、静脈還流・1回拍出量は減少する。","× 眼球圧迫により迷走神経が刺激され徐脈になる。","× 頸動脈洞反射により徐脈・血圧低下が起こる。","○ 吸気時の胸腔内陰圧増強により右心房への静脈還流が増加する。","× 立位では重力で下肢に血液が貯留し静脈還流が減少する。"] }
+    ];
+
+    const KokushiModule = (() => {
+      let sessionQuestions = [];
+      let currentIdx = 0;
+      let selectedNums = new Set();
+      let isAnswered = false;
+      let correctCount = 0;
+      let sessionMissed = [];
+
+      function showView(viewId) {
+        document.querySelectorAll(".kokushi-view").forEach(v => v.classList.remove("active"));
+        document.getElementById(viewId).classList.add("active");
+        document.getElementById("kokushiOverlay").scrollTop = 0;
+      }
+
+      function loadRecord() {
+        try {
+          const raw = JSON.parse(localStorage.getItem(KOKUSHI_STORAGE_KEY) || "{}");
+          const validIds = new Set(KOKUSHI_DATA.map(q => q.id));
+          const clearedIds = Array.isArray(raw.clearedIds)
+            ? raw.clearedIds.filter(id => validIds.has(id))
+            : [];
+          const weakIds = Array.isArray(raw.weakIds)
+            ? raw.weakIds.filter(id => validIds.has(id))
+            : [];
+          return { clearedIds: [...new Set(clearedIds)], weakIds: [...new Set(weakIds)] };
+        } catch (e) {
+          return { clearedIds: [], weakIds: [] };
+        }
+      }
+
+      function saveRecord(rec) {
+        try {
+          localStorage.setItem(KOKUSHI_STORAGE_KEY, JSON.stringify({
+            clearedIds: [...new Set(rec.clearedIds)],
+            weakIds: [...new Set(rec.weakIds)]
+          }));
+        } catch (e) {}
+      }
+
+      function updateEntryBadge() {
+        const rec = loadRecord();
+        const total = KOKUSHI_DATA.length;
+        const cleared = rec.clearedIds.length;
+        const pct = total > 0 ? Math.round((cleared / total) * 100) : 0;
+        const el = document.getElementById("kokushiEntryBadge");
+        if (el) el.textContent = `クリア済 ${cleared} / ${total}問`;
+        const bar = document.getElementById("kokushiEntryMiniBar");
+        if (bar) bar.style.width = `${pct}%`;
+      }
+
+      function openStartScreen() {
+        stopTimer();
+        playSound("tap");
+
+        const rec = loadRecord();
+        const total = KOKUSHI_DATA.length;
+        const cleared = rec.clearedIds.length;
+        const pct = total > 0 ? Math.round((cleared / total) * 100) : 0;
+
+        document.getElementById("kokushiStartProgressText").textContent = `クリア済 ${cleared} / ${total}問`;
+        document.getElementById("kokushiStartProgressPct").textContent = `${pct}%`;
+        document.getElementById("kokushiStartProgressBar").style.width = `${pct}%`;
+
+        const weakCount = rec.weakIds.length;
+        document.getElementById("kokushiWeakCount").textContent = String(weakCount);
+        document.getElementById("kokushiBtnWeak").disabled = weakCount === 0;
+
+        document.getElementById("kokushiOverlay").classList.add("open");
+        showView("kokushiStartView");
+      }
+
+      function closeOverlay() {
+        playSound("tap");
+        document.getElementById("kokushiOverlay").classList.remove("open");
+        renderStartScreen();
+      }
+
+      function startSession(course) {
+        playSound("tap");
+        const rec = loadRecord();
+
+        if (course === "weak") {
+          sessionQuestions = shuffle(KOKUSHI_DATA.filter(q => rec.weakIds.includes(q.id)));
+          if (sessionQuestions.length === 0) {
+            openStartScreen();
+            return;
+          }
+        } else if (course === "sessionMissed") {
+          sessionQuestions = shuffle([...sessionMissed]);
+          if (sessionQuestions.length === 0) {
+            openStartScreen();
+            return;
+          }
+        } else if (course === "anatomy") {
+          sessionQuestions = shuffle(KOKUSHI_DATA.filter(q => q.cat === "anatomy"));
+        } else if (course === "physiology") {
+          sessionQuestions = shuffle(KOKUSHI_DATA.filter(q => q.cat === "physiology"));
+        } else if (course === "rand5") {
+          sessionQuestions = shuffle(KOKUSHI_DATA).slice(0, 5);
+        } else if (course === "rand10") {
+          sessionQuestions = shuffle(KOKUSHI_DATA).slice(0, 10);
+        } else {
+          sessionQuestions = shuffle(KOKUSHI_DATA);
+        }
+
+        currentIdx = 0;
+        correctCount = 0;
+        sessionMissed = [];
+
+        showView("kokushiPlayView");
+        renderQuestion();
+      }
+
+      function renderQuestion() {
+        const q = sessionQuestions[currentIdx];
+        const isMulti = !q.anyOf && q.answers.length > 1;
+        const isAnat = q.cat === "anatomy";
+
+        selectedNums = new Set();
+        isAnswered = false;
+
+        document.getElementById("kokushiMetaBadge").textContent = q.meta;
+
+        const catBadge = document.getElementById("kokushiCatBadge");
+        catBadge.className = `cat-badge ${isAnat ? "anatomy" : "physiology"}`;
+        catBadge.textContent = isAnat ? "🦴 解剖学" : "⚡ 生理学";
+
+        const typeBadge = document.getElementById("kokushiTypeBadge");
+        typeBadge.className = `kokushi-type-badge ${isMulti ? "multi" : "single"}`;
+        typeBadge.textContent = isMulti ? "2つ選べ" : "1つ選べ";
+
+        document.getElementById("kokushiPlayProgress").textContent = `${currentIdx + 1} / ${sessionQuestions.length}`;
+        document.getElementById("kokushiQuestionText").textContent = q.q;
+
+        document.getElementById("kokushiExplainCard").className = "kokushi-explain-card";
+        renderChoices();
+      }
+
+      function renderChoices() {
+        const q = sessionQuestions[currentIdx];
+        const validCorrects = q.anyOf ? q.anyOf : q.answers;
+        const listEl = document.getElementById("kokushiChoicesList");
+        listEl.innerHTML = "";
+
+        q.choices.forEach((choiceText, idx) => {
+          const num = idx + 1;
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = "kokushi-choice-btn";
+
+          if (!isAnswered) {
+            if (selectedNums.has(num)) btn.classList.add("selected");
+          } else {
+            btn.disabled = true;
+            const isAns = validCorrects.includes(num);
+            const isSel = selectedNums.has(num);
+            if (isAns) {
+              btn.classList.add("is-correct");
+            } else if (isSel && !isAns) {
+              btn.classList.add("is-wrong");
+            }
+          }
+
+          const numSpan = document.createElement("span");
+          numSpan.className = "kokushi-choice-num";
+          numSpan.textContent = String(num);
+
+          const textSpan = document.createElement("span");
+          textSpan.textContent = choiceText;
+
+          btn.appendChild(numSpan);
+          btn.appendChild(textSpan);
+          btn.onclick = () => onTapChoice(num);
+          listEl.appendChild(btn);
+        });
+      }
+
+      function onTapChoice(num) {
+        if (isAnswered) return;
+        const q = sessionQuestions[currentIdx];
+        const required = q.anyOf ? 1 : q.answers.length;
+
+        if (required === 1) {
+          selectedNums.add(num);
+          judgeCurrentQuestion();
+        } else {
+          if (selectedNums.has(num)) {
+            playSound("tap");
+            selectedNums.delete(num);
+            renderChoices();
+          } else {
+            selectedNums.add(num);
+            if (selectedNums.size >= required) {
+              judgeCurrentQuestion();
+            } else {
+              playSound("tap");
+              renderChoices();
+            }
+          }
+        }
+      }
+
+      function judgeCurrentQuestion() {
+        isAnswered = true;
+        const q = sessionQuestions[currentIdx];
+        const sortedSel = [...selectedNums].sort((a, b) => a - b);
+
+        let isCorrect = false;
+        let ansLabel = "";
+
+        if (q.anyOf) {
+          isCorrect = sortedSel.length === 1 && q.anyOf.includes(sortedSel[0]);
+          ansLabel = `正解：${q.anyOf.join(" または ")}`;
+        } else {
+          const sortedAns = [...q.answers].sort((a, b) => a - b);
+          isCorrect =
+            sortedSel.length === sortedAns.length &&
+            sortedSel.every((v, i) => v === sortedAns[i]);
+          ansLabel = `正解：${sortedAns.join("・")}`;
+        }
+
+        const rec = loadRecord();
+        if (isCorrect) {
+          playSound("ok");
+          correctCount++;
+          if (!rec.clearedIds.includes(q.id)) rec.clearedIds.push(q.id);
+          rec.weakIds = rec.weakIds.filter(id => id !== q.id);
+        } else {
+          playSound("ng");
+          sessionMissed.push(q);
+          if (!rec.weakIds.includes(q.id)) rec.weakIds.push(q.id);
+        }
+        saveRecord(rec);
+        updateEntryBadge();
+
+        renderChoices();
+
+        const expCard = document.getElementById("kokushiExplainCard");
+        expCard.className = `kokushi-explain-card open ${isCorrect ? "ok" : "ng"}`;
+
+        const judgeTitle = document.getElementById("kokushiJudgeTitle");
+        judgeTitle.className = `kokushi-judge-title ${isCorrect ? "ok" : "ng"}`;
+        judgeTitle.innerHTML = `
+          <span>${isCorrect ? "⭕ 正解！" : "❌ 不正解…"}</span>
+          <span style="font-size:0.84rem;">${ansLabel}</span>
+        `;
+
+        const anyOfEl = document.getElementById("kokushiAnyOfNote");
+        if (q.anyOf) {
+          anyOfEl.style.display = "block";
+          anyOfEl.textContent = `※厚労省複数正解問題（${q.anyOf.join("・")}のいずれを選んでも正解）`;
+        } else {
+          anyOfEl.style.display = "none";
+        }
+
+        document.getElementById("kokushiPointBox").innerHTML =
+          `<strong>💡 要点解説：</strong>${escapeHtml(q.point)}`;
+
+        const validCorrects = q.anyOf ? q.anyOf : q.answers;
+        document.getElementById("kokushiNotesList").innerHTML = q.choices.map((_, i) => {
+          const num = i + 1;
+          const isAns = validCorrects.includes(num);
+          const note = (q.notes && q.notes[i]) ? q.notes[i] : (isAns ? "○ 正解" : "×");
+          return `
+            <div class="kokushi-note-row ${isAns ? "ans-row" : ""}">
+              <span class="kokushi-note-num">${num}.</span>
+              <span>${escapeHtml(note)}</span>
+            </div>
+          `;
+        }).join("");
+
+        document.getElementById("kokushiNextBtn").textContent =
+          (currentIdx + 1 < sessionQuestions.length) ? "次の問題へ ▶" : "結果を見る ▶";
+      }
+
+      function nextQuestion() {
+        playSound("tap");
+        currentIdx++;
+        if (currentIdx >= sessionQuestions.length) {
+          finishSession();
+        } else {
+          renderQuestion();
+          document.getElementById("kokushiOverlay").scrollTop = 0;
+        }
+      }
+
+      function finishSession() {
+        playSound("clear");
+        const total = sessionQuestions.length;
+        const rate = total > 0 ? Math.round((correctCount / total) * 100) : 0;
+
+        let rank = "B";
+        let subText = "間違えた問題の解説を見直して、弱点復習でリベンジしよう！";
+        if (rate === 100) {
+          rank = "S";
+          subText = "全問正解パーフェクト！呼吸器の解剖・生理の国試対策は完璧です！";
+        } else if (rate >= 80) {
+          rank = "A";
+          subText = "素晴らしい高得点！あと少しでパーフェクトSランクです！";
+        }
+
+        const rec = loadRecord();
+        const rankEl = document.getElementById("kokushiRankBadge");
+        rankEl.textContent = rank;
+        rankEl.className = `rank-badge ${rank}`;
+
+        document.getElementById("kokushiResultSub").textContent = subText;
+        document.getElementById("kokushiFinalScore").textContent = `${correctCount} / ${total}問`;
+        document.getElementById("kokushiFinalRate").textContent = `${rate}%`;
+        document.getElementById("kokushiFinalCleared").textContent = `${rec.clearedIds.length} / ${KOKUSHI_DATA.length}問`;
+
+        const missTitle = document.getElementById("kokushiMissTitle");
+        const missListEl = document.getElementById("kokushiMissList");
+
+        if (sessionMissed.length > 0) {
+          missTitle.textContent = `今回間違えた問題（${sessionMissed.length}問・弱点リストに登録済み）`;
+          missListEl.innerHTML = sessionMissed.map(q => {
+            const ansStr = q.anyOf ? q.anyOf.join("または") : q.answers.join("・");
+            return `
+              <div class="kokushi-miss-item">
+                <div class="kokushi-miss-meta">${escapeHtml(q.meta)}（正解：${ansStr}）</div>
+                <div class="kokushi-miss-q">${escapeHtml(q.q)}</div>
+                <div style="color:var(--muted);">💡 ${escapeHtml(q.point)}</div>
+              </div>
+            `;
+          }).join("");
+        } else {
+          missTitle.textContent = "今回の結果";
+          missListEl.innerHTML = `<div class="perfect-box">🎉 全問正解パーフェクト！全${KOKUSHI_DATA.length}問制覇を目指そう！</div>`;
+        }
+
+        const weakBtn = document.getElementById("kokushiResultWeakBtn");
+        if (sessionMissed.length > 0) {
+          weakBtn.style.display = "block";
+          document.getElementById("kokushiResultWeakCount").textContent = String(sessionMissed.length);
+        } else {
+          weakBtn.style.display = "none";
+        }
+
+        showView("kokushiResultView");
+      }
+
+      function init() {
+        document.getElementById("kokushiEntryBtn").onclick = openStartScreen;
+        document.getElementById("kokushiCloseBtn").onclick = closeOverlay;
+        document.getElementById("kokushiResultBackBtn").onclick = closeOverlay;
+        document.getElementById("kokushiBtnAnatomy").onclick = () => startSession("anatomy");
+        document.getElementById("kokushiBtnPhysio").onclick = () => startSession("physiology");
+        document.getElementById("kokushiBtnRand5").onclick = () => startSession("rand5");
+        document.getElementById("kokushiBtnRand10").onclick = () => startSession("rand10");
+        document.getElementById("kokushiBtnAll").onclick = () => startSession("all");
+        document.getElementById("kokushiBtnWeak").onclick = () => startSession("weak");
+        document.getElementById("kokushiNextBtn").onclick = nextQuestion;
+        document.getElementById("kokushiQuitBtn").onclick = openStartScreen;
+        document.getElementById("kokushiResultWeakBtn").onclick = () => startSession("sessionMissed");
+        document.getElementById("kokushiToTopBtn").onclick = openStartScreen;
+      }
+
+      return { init, updateEntryBadge };
+    })();
+
+    /**
+     * =========================================================================
+     * 11. イベントリスナー登録・初期化
+     * =========================================================================
+     */
+    document.getElementById("soundToggle").onclick = (e) => {
+      soundOn = !soundOn;
+      e.target.textContent = soundOn ? "🔊 音 ON" : "🔇 音 OFF";
+      if (soundOn) playSound("tap");
+    };
+
+    // 4タブ切替
+    document.getElementById("tabVisualBtn").onclick = () => { playSound("tap"); activeTab = "visual"; renderStartScreen(); };
+    document.getElementById("tabMatchBtn").onclick = () => { playSound("tap"); activeTab = "match"; renderStartScreen(); };
+    document.getElementById("tabTrickBtn").onclick = () => { playSound("tap"); activeTab = "trick"; renderStartScreen(); };
+    document.getElementById("tabSummaryBtn").onclick = () => { playSound("tap"); activeTab = "summary"; renderStartScreen(); };
+
+    // タブ①：サブ切替（スパイロ vs フロー）
+    document.getElementById("subSpiroBtn").onclick = () => { playSound("tap"); visualSubTab = "spiro"; renderStartScreen(); };
+    document.getElementById("subFlowBtn").onclick = () => { playSound("tap"); visualSubTab = "flow"; renderStartScreen(); };
+
+    // タブ①：スパイロ図鑑 vs 穴埋めクイズ
+    document.getElementById("spiroAtlasModeBtn").onclick = () => { playSound("tap"); renderSpiroAtlas(); };
+    document.getElementById("spiroQuizModeBtn").onclick = startSpiroQuiz;
+
+    // タブ①：フローボリューム曲線パターン切替
+    document.querySelectorAll(".fv-btn").forEach(btn => {
+      btn.onclick = () => {
+        playSound("tap");
+        selectedFlowPattern = btn.dataset.fv;
+        renderFlowVolume();
+      };
+    });
+
+    // タブ②・③スタートボタン
+    document.getElementById("startMatchBtn").onclick = () => startMatchGame(false);
+    document.getElementById("weakMatchBtn").onclick = () => startMatchGame(true);
+    document.getElementById("startTrickBtn").onclick = () => startTrickGame(false);
+    document.getElementById("weakTrickBtn").onclick = () => startTrickGame(true);
+
+    // タブ③：〇✕ボタン＆キーボード操作
+    document.getElementById("btnTrickTrue").onclick = () => handleTrickAnswer(true);
+    document.getElementById("btnTrickFalse").onclick = () => handleTrickAnswer(false);
+    document.addEventListener("keydown", (e) => {
+      if (!document.getElementById("trickPlayScreen").classList.contains("active")) return;
+      if (document.getElementById("kokushiOverlay").classList.contains("open")) return;
+      if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        handleTrickAnswer(true);
+      } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        handleTrickAnswer(false);
+      }
+    });
+
+    // タブ④：検索入力
+    document.getElementById("summarySearch").addEventListener("input", renderCheatList);
+
+    // 戻るボタン
+    const backHome = () => {
+      stopTimer();
+      playSound("tap");
+      renderStartScreen();
+      showScreen("startScreen");
+    };
+    document.getElementById("quitSpiroQuizBtn").onclick = backHome;
+    document.getElementById("quitMatchBtn").onclick = backHome;
+    document.getElementById("quitTrickBtn").onclick = backHome;
+    document.getElementById("backHomeBtn").onclick = backHome;
+
+    // リザルト操作
+    document.getElementById("toggleTopicAnswer").onclick = () => {
+      playSound("tap");
+      document.getElementById("topicAnswer").classList.toggle("open");
+    };
+
+    document.getElementById("retryBtn").onclick = () => {
+      if (!lastSession) {
+        backHome();
+        return;
+      }
+      if (lastSession.tab === "spiroQuiz") {
+        startSpiroQuiz();
+      } else if (lastSession.tab === "match") {
+        if (lastSession.isWeakMode && loadStorage().weakMatchIds.length === 0) {
+          backHome();
+          return;
+        }
+        selectedMatchCourse = lastSession.courseId;
+        startMatchGame(lastSession.isWeakMode);
+      } else {
+        if (lastSession.isWeakMode && loadStorage().weakTrickIds.length === 0) {
+          backHome();
+          return;
+        }
+        startTrickGame(lastSession.isWeakMode);
+      }
+    };
+
+    // 初期化
+    KokushiModule.init();
+    renderStartScreen();
+  </script>
+</body>
+</html>
